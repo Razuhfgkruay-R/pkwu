@@ -1,0 +1,2873 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Latihan Soal PSAS PKWU Kelas XII - PG</title>
+  <style>
+    :root {
+      --bg-base: #e0e5ec;
+      --bg-surface: #e0e5ec;
+      --text-primary: #2d3748;
+      --text-secondary: #5a677d;
+      --accent: #3b6ef6;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --heart: #e11d48;
+      --shadow-light: #ffffff;
+      --shadow-dark: #a3b1c6;
+      --neu-out: 8px 8px 16px var(--shadow-dark), -8px -8px 16px var(--shadow-light);
+      --neu-out-sm: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light);
+      --neu-in: inset 5px 5px 10px var(--shadow-dark), inset -5px -5px 10px var(--shadow-light);
+      --neu-in-sm: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    img {
+      -webkit-user-drag: none;
+      user-drag: none;
+      pointer-events: none;
+    }
+
+    @media print {
+      body {
+        display: none !important;
+      }
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 20px 16px 48px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out);
+      border-radius: var(--radius-lg);
+      padding: 18px 24px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
+
+    .brand-text p {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Neumorphic Buttons */
+    .neu-btn {
+      border: none;
+      outline: none;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: var(--neu-out-sm);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.18s ease;
+    }
+
+    .neu-btn:hover {
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .neu-btn:active,
+    .neu-btn.active {
+      box-shadow: var(--neu-in-sm);
+      transform: translateY(0);
+      color: var(--accent);
+    }
+
+    .neu-btn.primary {
+      color: var(--accent);
+    }
+
+    .neu-btn.success {
+      color: var(--success);
+    }
+
+    .neu-btn.danger {
+      color: var(--danger);
+    }
+
+    .neu-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Mobile Quick Bar */
+    .mobile-toolbar {
+      display: none;
+    }
+
+    /* Layout Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Question Card */
+    .card {
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+    }
+
+    .question-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(163, 177, 198, 0.35);
+    }
+
+    .badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-in-sm);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .topic-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      box-shadow: var(--neu-out-sm);
+    }
+
+    /* Visual / Diagram Box */
+    .visual-box {
+      display: none;
+      margin-bottom: 18px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      box-shadow: var(--neu-in-sm);
+      border-left: 3.5px solid var(--accent);
+    }
+
+    .visual-box.visible {
+      display: block;
+    }
+
+    .visual-header {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 10px;
+    }
+
+    .visual-body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow-x: auto;
+    }
+
+    .visual-body img {
+      max-width: 100%;
+      max-height: 270px;
+      border-radius: 12px;
+      object-fit: contain;
+      box-shadow: var(--neu-out-sm);
+    }
+
+    .visual-body svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .question-text {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 22px;
+      line-height: 1.7;
+    }
+
+    .recipe-card {
+      margin-top: 10px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-in-sm);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .recipe-card table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+    }
+
+    .recipe-card td {
+      padding: 5px 8px;
+      border-bottom: 1px solid rgba(163, 177, 198, 0.35);
+    }
+
+    .recipe-card td:last-child {
+      text-align: right;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .flow-chain {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      box-shadow: var(--neu-in-sm);
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+
+    .flow-blank {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 7px;
+      box-shadow: var(--neu-out-sm);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Options List */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      margin-bottom: 24px;
+    }
+
+    .option-item {
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out-sm);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      border: 2px solid transparent;
+      text-align: left;
+      width: 100%;
+    }
+
+    .option-item:hover:not(.locked) {
+      transform: translateX(3px);
+      color: var(--accent);
+    }
+
+    .option-item.selected {
+      box-shadow: var(--neu-in);
+      border-color: rgba(59, 110, 246, 0.45);
+      color: var(--accent);
+    }
+
+    .option-item.correct {
+      box-shadow: var(--neu-in);
+      border-color: rgba(22, 163, 74, 0.55);
+      color: var(--success);
+    }
+
+    .option-item.wrong {
+      box-shadow: var(--neu-in);
+      border-color: rgba(220, 38, 38, 0.55);
+      color: var(--danger);
+    }
+
+    .option-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+
+    .option-item.selected .option-letter,
+    .option-item.correct .option-letter,
+    .option-item.wrong .option-letter {
+      box-shadow: var(--neu-in-sm);
+    }
+
+    .option-label {
+      font-size: 0.95rem;
+      font-weight: 500;
+      flex: 1;
+      word-break: break-word;
+    }
+
+    .option-status-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Ready-to-Submit Banner inside Question Card */
+    .finish-prompt {
+      display: none;
+      margin-bottom: 20px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out-sm);
+      border: 1.5px solid rgba(22, 163, 74, 0.4);
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .finish-prompt.visible {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .finish-prompt-text {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Explanation Box */
+    .explanation-box {
+      display: none;
+      margin-top: 8px;
+      margin-bottom: 22px;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      box-shadow: var(--neu-in);
+    }
+
+    .explanation-box.visible {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .explanation-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .formula-pill {
+      display: inline-block;
+      padding: 6px 12px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .explanation-steps {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* Card Footer Nav */
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(163, 177, 198, 0.35);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .stats-box {
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .stats-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .stats-title-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .drawer-close-mobile {
+      display: none;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-in-sm);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #3b6ef6, #60a5fa);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .stats-summary {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .nav-num {
+      height: 38px;
+      border: none;
+      border-radius: 10px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out-sm);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-num:hover {
+      color: var(--accent);
+    }
+
+    .nav-num.current {
+      box-shadow: var(--neu-in-sm);
+      color: var(--accent);
+      border: 1.5px solid rgba(59, 110, 246, 0.5);
+    }
+
+    .nav-num.answered {
+      color: var(--accent);
+      background: #dce4f2;
+    }
+
+    .nav-num.graded-correct {
+      color: var(--success);
+      box-shadow: var(--neu-in-sm);
+    }
+
+    .nav-num.graded-wrong {
+      color: var(--danger);
+      box-shadow: var(--neu-in-sm);
+    }
+
+    /* Dedicated Result Screen (Lihat Nilai) */
+    .result-screen {
+      display: none;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out);
+      border-radius: var(--radius-lg);
+      padding: 32px 24px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .result-screen.visible {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .score-circle {
+      width: 132px;
+      height: 132px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-in);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .score-value {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .score-sub {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .grade-predicate {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      box-shadow: var(--neu-out-sm);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .result-stats-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 18px 0 24px;
+    }
+
+    .stat-chip {
+      padding: 10px 18px;
+      border-radius: 14px;
+      box-shadow: var(--neu-out-sm);
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .result-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Welcome & Donation Popup Modal */
+    .popup-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(224, 229, 236, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 9999;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .popup-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .popup-card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--bg-surface);
+      box-shadow: 12px 12px 24px var(--shadow-dark), -12px -12px 24px var(--shadow-light);
+      border-radius: 26px;
+      padding: 26px 22px;
+      text-align: center;
+      position: relative;
+      transform: scale(0.95);
+      transition: transform 0.25s ease;
+    }
+
+    .popup-overlay.open .popup-card {
+      transform: scale(1);
+    }
+
+    .popup-close-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      border: none;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out-sm);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .popup-close-btn:hover {
+      color: var(--danger);
+    }
+
+    .popup-close-btn:active {
+      box-shadow: var(--neu-in-sm);
+    }
+
+    .popup-badge-love {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-in-sm);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+      margin-top: 10px;
+    }
+
+    .popup-badge-love svg {
+      color: var(--heart);
+      flex-shrink: 0;
+    }
+
+    .popup-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .popup-subtitle {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .qr-frame {
+      width: 210px;
+      height: 210px;
+      margin: 0 auto 18px;
+      padding: 12px;
+      border-radius: 20px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-in);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .qr-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .qr-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 10px;
+    }
+
+    .popup-action-btn {
+      width: 100%;
+      justify-content: center;
+      padding: 12px 18px;
+      font-size: 0.92rem;
+      color: var(--accent);
+      border-radius: 14px;
+    }
+
+    /* Security Guard Overlay (Anti-Inspect) */
+    .security-shield {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: var(--bg-base);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .security-shield.active {
+      display: flex;
+    }
+
+    .security-box {
+      max-width: 380px;
+      padding: 28px 24px;
+      border-radius: 24px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================
+       MOBILE RESPONSIVE & THUMB-FRIENDLY ERGONOMICS (< 900px)
+       ========================================================= */
+    @media (max-width: 900px) {
+      body {
+        padding: 14px 12px 96px;
+      }
+
+      .header {
+        padding: 14px 16px;
+        border-radius: 18px;
+        margin-bottom: 14px;
+      }
+
+      .brand-icon {
+        width: 40px;
+        height: 40px;
+      }
+
+      .brand-text h1 {
+        font-size: 1.02rem;
+      }
+
+      .brand-text p {
+        font-size: 0.75rem;
+      }
+
+      .header-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+
+      .header-actions .neu-btn {
+        padding: 9px 8px;
+        font-size: 0.76rem;
+        gap: 5px;
+      }
+
+      .mobile-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        background: var(--bg-surface);
+        box-shadow: var(--neu-out-sm);
+        border-radius: 16px;
+        padding: 10px 14px;
+        margin-bottom: 14px;
+      }
+
+      .mobile-progress-info {
+        flex: 1;
+      }
+
+      .mobile-progress-top {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: var(--text-secondary);
+        margin-bottom: 5px;
+      }
+
+      .mobile-progress-bar {
+        height: 8px;
+        border-radius: 999px;
+        background: var(--bg-surface);
+        box-shadow: var(--neu-in-sm);
+        overflow: hidden;
+      }
+
+      .mobile-progress-bar-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, #3b6ef6, #60a5fa);
+        border-radius: 999px;
+        transition: width 0.3s ease;
+      }
+
+      .main-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .card {
+        padding: 18px 16px;
+        border-radius: 18px;
+        box-shadow: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light);
+      }
+
+      .question-text {
+        font-size: 0.98rem;
+        line-height: 1.65;
+        margin-bottom: 18px;
+      }
+
+      .options-list {
+        gap: 11px;
+        margin-bottom: 16px;
+      }
+
+      .option-item {
+        padding: 12px 13px;
+        gap: 11px;
+        border-radius: 13px;
+      }
+
+      .option-item:hover:not(.locked) {
+        transform: none;
+      }
+
+      .option-letter {
+        width: 30px;
+        height: 30px;
+        font-size: 0.82rem;
+        border-radius: 9px;
+      }
+
+      .option-label {
+        font-size: 0.9rem;
+      }
+
+      .card-footer {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 900;
+        background: rgba(224, 229, 236, 0.94);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+        border-top: 1px solid rgba(163, 177, 198, 0.45);
+        box-shadow: 0 -4px 16px rgba(163, 177, 198, 0.35);
+        display: grid;
+        grid-template-columns: 1fr 1.1fr 1.15fr;
+        gap: 8px;
+      }
+
+      .card-footer .neu-btn {
+        padding: 11px 8px;
+        font-size: 0.8rem;
+        border-radius: 12px;
+      }
+
+      .sidebar {
+        position: fixed;
+        inset: 0;
+        z-index: 9500;
+        background: rgba(224, 229, 236, 0.85);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        padding: 16px;
+        justify-content: flex-end;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.22s ease, visibility 0.22s ease;
+      }
+
+      .sidebar.mobile-open {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .sidebar .stats-box:first-child {
+        display: none;
+      }
+
+      .sidebar .stats-box:last-child {
+        max-height: 75vh;
+        overflow-y: auto;
+        border-radius: 24px;
+        padding: 20px 16px;
+      }
+
+      .drawer-close-mobile {
+        display: inline-flex;
+        padding: 6px 10px;
+        font-size: 0.78rem;
+      }
+
+      .nav-grid {
+        grid-template-columns: repeat(6, 1fr);
+        gap: 8px;
+      }
+
+      .nav-num {
+        height: 40px;
+        font-size: 0.84rem;
+      }
+    }
+  </style>
+</head>
+<body oncontextmenu="return false;" onselectstart="return false;" ondragstart="return false;">
+  <!-- Security Guard Overlay -->
+  <div class="security-shield" id="securityShield">
+    <div class="security-box">
+      <div class="brand-icon" style="margin: 0 auto 14px; color: var(--danger);">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+      </div>
+      <h2 style="font-size: 1.1rem; margin-bottom: 6px;">Akses Inspeksi Dibatasi</h2>
+      <p style="font-size: 0.85rem; color: var(--text-secondary);">
+        Halaman ini dilindungi oleh sistem keamanan Razuhfgkruay. Tutup panel inspeksi untuk melanjutkan latihan.
+      </p>
+    </div>
+  </div>
+
+  <!-- Pop-up Sambutan & QR Donasi -->
+  <div class="popup-overlay" id="welcomePopup" role="dialog" aria-modal="true" aria-labelledby="popupHeading">
+    <div class="popup-card">
+      <button type="button" class="popup-close-btn" id="btnClosePopup" aria-label="Tutup pop-up">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="popup-badge-love">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+        </svg>
+        <span>Dibuat dengan cinta oleh Razuhfgkruay</span>
+      </div>
+
+      <h2 class="popup-title" id="popupHeading">Dukung Razuhfgkruay</h2>
+      <p class="popup-subtitle">Pindai kode QR di bawah ini jika ingin memberikan sepiring Indomie.</p>
+
+      <div class="qr-frame">
+        <img
+          src="qr-qris.jpeg"
+          alt="QR Code Donasi Razuhfgkruay"
+          draggable="false"
+          onerror="this.style.display='none'; document.getElementById('qrFallbackBox').style.display='flex';"
+        />
+        <div class="qr-fallback" id="qrFallbackBox">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <path d="M14 14h3v3h-3z"></path>
+            <path d="M20 14v3h-3"></path>
+            <path d="M14 20h3"></path>
+            <path d="M20 20h.01"></path>
+          </svg>
+          <span>Letakkan file <strong>qr-qris.jpeg</strong> di folder yang sama</span>
+        </div>
+      </div>
+
+      <button type="button" class="neu-btn popup-action-btn" id="btnStartQuiz">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+        <span>Mulai Latihan Soal</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="container" id="appRoot">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+            <path d="M2 17l10 5 10-5"></path>
+            <path d="M2 12l10 5 10-5"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Latihan PSAS PKWU Kelas XII</h1>
+          <p>50 Soal &bull; Kerajinan, Turbidimeter, Wirausaha Hijau &amp; Pangan Oriental</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="neu-btn" id="btnOpenDonate" title="Buka QR Donasi & Kredit">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <path d="M14 14h3v3h-3z"></path>
+            <path d="M20 14v6h-6"></path>
+          </svg>
+          <span>QR Donasi</span>
+        </button>
+
+        <button type="button" class="neu-btn" id="btnToggleStudy" title="Tampilkan atau sembunyikan kunci & pembahasan">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+          <span id="studyBtnLabel">Pembahasan</span>
+        </button>
+
+        <button type="button" class="neu-btn success" id="btnHeaderGrade">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span id="headerGradeLabel">Lihat Nilai</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Quick Toolbar -->
+    <div class="mobile-toolbar" id="mobileToolbar">
+      <div class="mobile-progress-info">
+        <div class="mobile-progress-top">
+          <span id="mobileAnsweredLabel">0 / 50 Terjawab</span>
+          <span id="mobilePercentLabel">0%</span>
+        </div>
+        <div class="mobile-progress-bar">
+          <div class="mobile-progress-bar-fill" id="mobileProgressFill"></div>
+        </div>
+      </div>
+      <button type="button" class="neu-btn primary" id="btnOpenNavDrawer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7"></rect>
+          <rect x="14" y="3" width="7" height="7"></rect>
+          <rect x="14" y="14" width="7" height="7"></rect>
+          <rect x="3" y="14" width="7" height="7"></rect>
+        </svg>
+        <span>Nomor</span>
+      </button>
+    </div>
+
+    <!-- Dedicated Result Screen (Lihat Nilai) -->
+    <section class="result-screen" id="resultScreen">
+      <div class="score-circle">
+        <span class="score-value" id="scoreValue">0</span>
+        <span class="score-sub">Nilai Akhir</span>
+      </div>
+      <div class="grade-predicate" id="gradePredicate">Evaluasi Selesai</div>
+      <h2 style="font-size: 1.2rem; margin-bottom: 6px;">Rekap Hasil Latihan Soal PKWU</h2>
+      <p style="font-size: 0.88rem; color: var(--text-secondary); max-width: 480px; margin: 0 auto;">
+        Kamu telah menyelesaikan sesi latihan. Gunakan tombol di bawah untuk meninjau kunci jawaban beserta pembahasan setiap soal, atau ulangi latihan dengan urutan soal dan pilihan acak baru.
+      </p>
+
+      <div class="result-stats-row">
+        <div class="stat-chip" style="color: var(--success);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span id="correctCount">0 Benar</span>
+        </div>
+        <div class="stat-chip" style="color: var(--danger);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          <span id="wrongCount">0 Salah</span>
+        </div>
+        <div class="stat-chip" style="color: var(--warning);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          <span id="emptyCount">0 Kosong</span>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" class="neu-btn primary" id="btnReviewAnswers">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+          <span>Tinjau Jawaban &amp; Pembahasan</span>
+        </button>
+
+        <button type="button" class="neu-btn danger" id="btnResetFromResult">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+          <span>Ulangi &amp; Acak Soal</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Quiz Content -->
+    <main class="main-grid" id="quizMainGrid">
+      <!-- Question Container -->
+      <section class="card">
+        <div class="question-meta">
+          <span class="badge" id="questionBadge">Soal 1 dari 50</span>
+          <span class="topic-tag" id="questionTopic">Kerajinan Mancanegara</span>
+        </div>
+
+        <!-- Visual / Illustration Box -->
+        <div class="visual-box" id="visualBox">
+          <div class="visual-header">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            <span id="visualTitle">Ilustrasi Soal</span>
+          </div>
+          <div class="visual-body" id="visualBody"></div>
+        </div>
+
+        <div class="question-text" id="questionText"></div>
+
+        <div class="options-list" id="optionsList"></div>
+
+        <!-- Banner otomatis muncul ketika semua soal terjawab / di soal terakhir -->
+        <div class="finish-prompt" id="finishPrompt">
+          <div class="finish-prompt-text" id="finishPromptText">
+            Semua soal telah dijawab. Siap melihat nilai akhir?
+          </div>
+          <button type="button" class="neu-btn success" id="btnPromptSeeScore">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>Lihat Nilai Sekarang</span>
+          </button>
+        </div>
+
+        <div class="explanation-box" id="explanationBox">
+          <div class="explanation-header">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <span>Konsep Kunci &amp; Pembahasan</span>
+          </div>
+          <div class="formula-pill" id="formulaText"></div>
+          <div class="explanation-steps" id="explanationSteps"></div>
+        </div>
+
+        <div class="card-footer">
+          <button type="button" class="neu-btn" id="btnPrev">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <span>Sebelumnya</span>
+          </button>
+
+          <button type="button" class="neu-btn primary" id="btnCheckSingle">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <span>Kunci &amp; Bahas</span>
+          </button>
+
+          <button type="button" class="neu-btn" id="btnNext">
+            <span id="btnNextLabel">Selanjutnya</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Sidebar Navigator (Drawer on Mobile) -->
+      <aside class="sidebar" id="sidebarDrawer">
+        <div class="stats-box">
+          <div class="stats-title">
+            <div class="stats-title-left">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+              <span>Progres Pengerjaan</span>
+            </div>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="stats-summary">
+            <span id="answeredLabel">0 / 50 Terjawab</span>
+            <span id="percentLabel">0%</span>
+          </div>
+        </div>
+
+        <div class="stats-box">
+          <div class="stats-title">
+            <div class="stats-title-left">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+              <span>Navigasi Nomor Soal</span>
+            </div>
+            <button type="button" class="neu-btn danger drawer-close-mobile" id="btnCloseNavDrawer">
+              <span>Tutup</span>
+            </button>
+          </div>
+          <div class="nav-grid" id="navGrid"></div>
+          <div style="margin-top: 16px; display: flex; gap: 10px;">
+            <button type="button" class="neu-btn success" id="btnDrawerSeeScore" style="flex: 1;">
+              <span>Lihat Nilai</span>
+            </button>
+            <button type="button" class="neu-btn danger" id="btnDrawerReset" style="flex: 1;">
+              <span>Acak Ulang</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =========================================================
+         ANTI-COPY, ANTI-INSPECT & ANTI-DOWNLOAD PROTECTION
+         ========================================================= */
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+      });
+
+      ["copy", "cut", "paste", "dragstart", "selectstart"].forEach(function (evt) {
+        document.addEventListener(evt, function (e) {
+          e.preventDefault();
+        });
+      });
+
+      document.addEventListener("keydown", function (e) {
+        const key = (e.key || "").toUpperCase();
+        const ctrlOrMeta = e.ctrlKey || e.metaKey;
+
+        if (
+          e.key === "F12" ||
+          (ctrlOrMeta && e.shiftKey && (key === "I" || key === "J" || key === "C" || key === "K")) ||
+          (ctrlOrMeta && (key === "U" || key === "S" || key === "P" || key === "C" || key === "A" || key === "X"))
+        ) {
+          e.preventDefault();
+          e.stopPropagation();
+          return false;
+        }
+      }, true);
+
+      const shieldEl = document.getElementById("securityShield");
+      function detectDevTools() {
+        const isDesktop = window.innerWidth > 900 && !("ontouchstart" in window);
+        if (!isDesktop) return;
+        const widthDiff = window.outerWidth - window.innerWidth > 170;
+        const heightDiff = window.outerHeight - window.innerHeight > 170;
+        if (widthDiff || heightDiff) {
+          shieldEl.classList.add("active");
+        } else {
+          shieldEl.classList.remove("active");
+        }
+      }
+      window.addEventListener("resize", detectDevTools);
+      setInterval(detectDevTools, 1200);
+
+      /* =========================================================
+         ILUSTRASI SVG FALLBACK UNTUK SOAL BERGAMBAR
+         (Otomatis dipakai jika file lokal soal-pkwu-X tidak tersedia)
+         ========================================================= */
+      const visuals = {
+        bidri: {
+          title: "Ilustrasi Kerajinan Logam Berukir — Bidar, India",
+          svg: `
+            <svg width="320" height="175" viewBox="0 0 320 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="160" cy="142" rx="112" ry="20" fill="#1e293b" stroke="#cbd5e1" stroke-width="2"/>
+              <ellipse cx="160" cy="140" rx="88" ry="13" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <path d="M118 88 C118 122, 202 122, 202 88 Z" fill="#0f172a" stroke="#e2e8f0" stroke-width="2"/>
+              <ellipse cx="160" cy="88" rx="42" ry="10" fill="#1e293b" stroke="#f8fafc" stroke-width="2"/>
+              <path d="M135 98 Q160 112 185 98" stroke="#f8fafc" stroke-width="1.6" stroke-dasharray="3 3"/>
+              <circle cx="145" cy="100" r="2.2" fill="#f8fafc"/>
+              <circle cx="160" cy="103" r="2.2" fill="#f8fafc"/>
+              <circle cx="175" cy="100" r="2.2" fill="#f8fafc"/>
+              <text x="160" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#2d3748">Logam Gelap (Seng-Tembaga) + Tatahan Perak</text>
+              <text x="160" y="52" text-anchor="middle" font-size="11" fill="#5a677d">Ornamen Alami &amp; Mitologi Religi India</text>
+            </svg>
+          `
+        },
+        matryoshka: {
+          title: "Ilustrasi Boneka Kayu Bertumpuk Khas Rusia",
+          svg: `
+            <svg width="340" height="180" viewBox="0 0 340 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Besar -->
+              <path d="M55 158 C38 158 36 112 48 84 C43 66 52 44 72 44 C92 44 101 66 96 84 C108 112 106 158 89 158 Z" fill="#dc2626" stroke="#2d3748" stroke-width="2.2"/>
+              <circle cx="72" cy="67" r="14" fill="#fde68a" stroke="#2d3748" stroke-width="1.6"/>
+              <circle cx="67" cy="65" r="1.8" fill="#1e293b"/>
+              <circle cx="77" cy="65" r="1.8" fill="#1e293b"/>
+              <path d="M68 72 Q72 75 76 72" stroke="#dc2626" stroke-width="1.8" fill="none"/>
+              <rect x="57" y="96" width="30" height="44" rx="8" fill="#fef3c7" stroke="#2d3748" stroke-width="1.5"/>
+              <!-- Sedang -->
+              <path d="M136 158 C123 158 122 122 131 100 C127 86 134 69 149 69 C164 69 171 86 167 100 C176 122 175 158 162 158 Z" fill="#e11d48" stroke="#2d3748" stroke-width="2"/>
+              <circle cx="149" cy="87" r="11" fill="#fde68a" stroke="#2d3748" stroke-width="1.5"/>
+              <circle cx="145" cy="85" r="1.5" fill="#1e293b"/>
+              <circle cx="153" cy="85" r="1.5" fill="#1e293b"/>
+              <!-- Kecil -->
+              <path d="M204 158 C194 158 193 131 200 115 C197 104 202 91 214 91 C226 91 231 104 228 115 C235 131 234 158 224 158 Z" fill="#f43f5e" stroke="#2d3748" stroke-width="1.8"/>
+              <circle cx="214" cy="105" r="8.5" fill="#fde68a" stroke="#2d3748" stroke-width="1.4"/>
+              <!-- Mini -->
+              <path d="M262 158 C255 158 254 140 259 129 C257 121 260 112 269 112 C278 112 281 121 279 129 C284 140 283 158 276 158 Z" fill="#fb7185" stroke="#2d3748" stroke-width="1.6"/>
+              <circle cx="269" cy="122" r="6.5" fill="#fde68a" stroke="#2d3748" stroke-width="1.2"/>
+              <text x="170" y="24" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2d3748">Boneka Kayu Berongga Bertumpuk (Suvenir Rusia)</text>
+            </svg>
+          `
+        },
+        chullo: {
+          title: "Ilustrasi Topi Rajut Wol Alpaka Berpenutup Telinga",
+          svg: `
+            <svg width="310" height="185" viewBox="0 0 310 185" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="155" cy="24" r="10" fill="#dc2626" stroke="#2d3748" stroke-width="2"/>
+              <path d="M98 95 C98 48, 212 48, 212 95 L216 128 C216 142, 194 142, 192 126 L188 104 L122 104 L118 126 C116 142, 94 142, 94 128 Z" fill="#f59e0b" stroke="#2d3748" stroke-width="2.2"/>
+              <rect x="100" y="74" width="110" height="14" rx="4" fill="#dc2626"/>
+              <rect x="98" y="90" width="114" height="12" rx="4" fill="#2563eb"/>
+              <line x1="104" y1="138" x2="96" y2="172" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+              <line x1="206" y1="138" x2="214" y2="172" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+              <text x="230" y="125" font-size="10.5" font-weight="700" fill="#2d3748">Penutup Telinga</text>
+            </svg>
+          `
+        },
+        arduinoUno: {
+          title: "Ilustrasi Papan Mikrokontroler pada Sistem Turbidimeter",
+          svg: `
+            <svg width="340" height="185" viewBox="0 0 340 185" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="48" y="24" width="250" height="140" rx="10" fill="#1d4ed8" stroke="#1e293b" stroke-width="2.4"/>
+              <rect x="30" y="42" width="32" height="36" rx="3" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+              <rect x="34" y="118" width="34" height="28" rx="3" fill="#1e293b"/>
+              <rect x="135" y="108" width="132" height="30" rx="3" fill="#0f172a" stroke="#94a3b8" stroke-width="1.5"/>
+              <text x="201" y="127" text-anchor="middle" font-size="10" font-weight="700" fill="#e2e8f0">ATMEGA328P</text>
+              <text x="195" y="64" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff">ARDUINO UNO</text>
+              <rect x="115" y="30" width="165" height="10" rx="2" fill="#0f172a"/>
+              <rect x="125" y="148" width="155" height="10" rx="2" fill="#0f172a"/>
+              <text x="198" y="82" text-anchor="middle" font-size="10" fill="#bfdbfe">DIGITAL (PWM~) &bull; POWER &bull; ANALOG IN (A0-A5)</text>
+            </svg>
+          `
+        },
+        turbiditySensor: {
+          title: "Ilustrasi Kepala Sensor & Modul Penguat Sinyal Turbidimeter",
+          svg: `
+            <svg width="350" height="175" viewBox="0 0 350 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Probe Sensor -->
+              <rect x="36" y="42" width="68" height="26" rx="5" fill="#1e293b"/>
+              <rect x="44" y="68" width="52" height="58" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+              <rect x="52" y="76" width="12" height="38" rx="3" fill="#94a3b8"/>
+              <rect x="76" y="76" width="12" height="38" rx="3" fill="#94a3b8"/>
+              <text x="70" y="144" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2d3748">Probe Optik (IR LED &amp; Detektor)</text>
+              <!-- Kabel -->
+              <path d="M104 50 C145 25, 175 75, 215 65" stroke="#dc2626" stroke-width="2.5" fill="none"/>
+              <path d="M104 55 C145 30, 175 80, 215 73" stroke="#eab308" stroke-width="2.5" fill="none"/>
+              <path d="M104 60 C145 35, 175 85, 215 81" stroke="#2563eb" stroke-width="2.5" fill="none"/>
+              <!-- Modul Amplifier -->
+              <rect x="215" y="45" width="98" height="72" rx="7" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+              <rect x="275" y="82" width="24" height="24" rx="3" fill="#2563eb"/>
+              <circle cx="287" cy="94" r="6" fill="#e2e8f0"/>
+              <text x="250" y="66" font-size="10" font-weight="700" fill="#38bdf8">Pin: A | G | V</text>
+              <text x="264" y="135" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2d3748">Modul Amplifier</text>
+            </svg>
+          `
+        },
+        jumperCable: {
+          title: "Ilustrasi Kabel Penghubung Rangkaian Mikrokontroler",
+          svg: `
+            <svg width="340" height="165" viewBox="0 0 340 165" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Ujung Male -->
+              <rect x="38" y="42" width="44" height="14" rx="2" fill="#1e293b"/>
+              <line x1="20" y1="49" x2="38" y2="49" stroke="#94a3b8" stroke-width="3"/>
+              <rect x="38" y="64" width="44" height="14" rx="2" fill="#1e293b"/>
+              <line x1="20" y1="71" x2="38" y2="71" stroke="#94a3b8" stroke-width="3"/>
+              <rect x="38" y="86" width="44" height="14" rx="2" fill="#1e293b"/>
+              <line x1="20" y1="93" x2="38" y2="93" stroke="#94a3b8" stroke-width="3"/>
+              <text x="52" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#2d3748">Ujung Male (Jarum)</text>
+              <!-- Kabel Pita -->
+              <path d="M82 49 C140 49, 195 49, 255 49" stroke="#dc2626" stroke-width="6"/>
+              <path d="M82 71 C140 71, 195 71, 255 71" stroke="#eab308" stroke-width="6"/>
+              <path d="M82 93 C140 93, 195 93, 255 93" stroke="#2563eb" stroke-width="6"/>
+              <!-- Ujung Female -->
+              <rect x="255" y="42" width="48" height="14" rx="2" fill="#1e293b"/>
+              <circle cx="297" cy="49" r="3" fill="#64748b"/>
+              <rect x="255" y="64" width="48" height="14" rx="2" fill="#1e293b"/>
+              <circle cx="297" cy="71" r="3" fill="#64748b"/>
+              <rect x="255" y="86" width="48" height="14" rx="2" fill="#1e293b"/>
+              <circle cx="297" cy="93" r="3" fill="#64748b"/>
+              <text x="278" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#2d3748">Ujung Female (Soket)</text>
+            </svg>
+          `
+        },
+        minaPadi: {
+          title: "Ilustrasi Sistem Budi Daya Terpadu Padi dan Ikan",
+          svg: `
+            <svg width="340" height="175" viewBox="0 0 340 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="24" y="28" width="292" height="122" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+              <path d="M24 102 Q170 90 316 102 L316 150 L24 150 Z" fill="#bae6fd" stroke="#0284c7" stroke-width="1.8"/>
+              <!-- Rumpun Padi -->
+              <path d="M62 104 L52 54 M62 104 L62 48 M62 104 L74 56" stroke="#15803d" stroke-width="3" stroke-linecap="round"/>
+              <path d="M126 102 L116 52 M126 102 L126 46 M126 102 L138 54" stroke="#15803d" stroke-width="3" stroke-linecap="round"/>
+              <path d="M268 104 L258 54 M268 104 L268 48 M268 104 L280 56" stroke="#15803d" stroke-width="3" stroke-linecap="round"/>
+              <!-- Ikan di saluran air -->
+              <ellipse cx="176" cy="124" rx="16" ry="7" fill="#f97316" stroke="#9a3412" stroke-width="1.5"/>
+              <polygon points="192,124 202,117 202,131" fill="#f97316"/>
+              <ellipse cx="226" cy="134" rx="14" ry="6" fill="#0ea5e9" stroke="#0369a1" stroke-width="1.5"/>
+              <polygon points="240,134 249,128 249,140" fill="#0ea5e9"/>
+              <text x="170" y="20" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2d3748">Lahan Sawah: Tanaman Padi + Pemeliharaan Ikan</text>
+            </svg>
+          `
+        },
+        menuPQ: {
+          title: "Ilustrasi Dua Menu Kuliner Asia (Menu P dan Menu Q)",
+          svg: `
+            <svg width="360" height="175" viewBox="0 0 360 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Menu P: Gimbap -->
+              <rect x="18" y="20" width="152" height="135" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8"/>
+              <circle cx="72" cy="76" r="24" fill="#1e293b"/>
+              <circle cx="72" cy="76" r="19" fill="#ffffff"/>
+              <circle cx="67" cy="72" r="4" fill="#f97316"/>
+              <circle cx="77" cy="74" r="4" fill="#16a34a"/>
+              <circle cx="72" cy="82" r="4" fill="#eab308"/>
+              <circle cx="118" cy="88" r="24" fill="#1e293b"/>
+              <circle cx="118" cy="88" r="19" fill="#ffffff"/>
+              <circle cx="113" cy="84" r="4" fill="#f97316"/>
+              <circle cx="123" cy="86" r="4" fill="#16a34a"/>
+              <circle cx="118" cy="94" r="4" fill="#dc2626"/>
+              <text x="94" y="138" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2d3748">Menu P (Nasi Gulung Nori)</text>
+
+              <!-- Menu Q: Dimsum -->
+              <rect x="190" y="20" width="152" height="135" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8"/>
+              <ellipse cx="266" cy="96" rx="52" ry="20" fill="#d97706" stroke="#92400e" stroke-width="2"/>
+              <ellipse cx="266" cy="86" rx="52" ry="18" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>
+              <circle cx="250" cy="82" r="11" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+              <circle cx="282" cy="82" r="11" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+              <circle cx="266" cy="92" r="11" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+              <text x="266" y="138" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2d3748">Menu Q (Kukusan Bambu)</text>
+            </svg>
+          `
+        },
+        kemasanBakpao: {
+          title: "Perbandingan Dua Jenis Kemasan Produk Pangan",
+          svg: `
+            <svg width="360" height="175" viewBox="0 0 360 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Kemasan A -->
+              <rect x="20" y="20" width="150" height="136" rx="12" fill="#ffffff" stroke="#3b6ef6" stroke-width="2.2"/>
+              <rect x="32" y="32" width="126" height="24" rx="6" fill="#3b6ef6"/>
+              <text x="95" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">BAKPAO ORIENTAL</text>
+              <text x="95" y="72" text-anchor="middle" font-size="9.5" font-weight="600" fill="#2d3748">Isi: 6 pcs | Netto: 300g</text>
+              <text x="95" y="87" text-anchor="middle" font-size="9" fill="#5a677d">Komposisi, Cara Kukus</text>
+              <text x="95" y="102" text-anchor="middle" font-size="9" font-weight="700" fill="#16a34a">Halal &bull; P-IRT &bull; Exp Date</text>
+              <text x="95" y="142" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3b6ef6">Kemasan A (Berlabel Lengkap)</text>
+
+              <!-- Kemasan B -->
+              <rect x="190" y="20" width="150" height="136" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/>
+              <circle cx="248" cy="84" r="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+              <circle cx="284" cy="84" r="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+              <text x="265" y="52" text-anchor="middle" font-size="10" fill="#64748b">(Plastik Polos Tanpa Label)</text>
+              <text x="265" y="142" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5a677d">Kemasan B (Polos)</text>
+            </svg>
+          `
+        },
+        kukusanBakpao: {
+          title: "Perbandingan Proses Pengukusan Kukusan A dan Kukusan B",
+          svg: `
+            <svg width="360" height="185" viewBox="0 0 360 185" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Kukusan A -->
+              <path d="M44 52 Q95 28 146 52" stroke="#475569" stroke-width="2.5" fill="#e2e8f0"/>
+              <rect x="44" y="52" width="102" height="82" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+              <rect x="46" y="104" width="98" height="28" fill="#38bdf8" fill-opacity="0.45"/>
+              <circle cx="66" cy="118" r="3" fill="#ffffff"/>
+              <circle cx="95" cy="114" r="3" fill="#ffffff"/>
+              <circle cx="122" cy="119" r="3" fill="#ffffff"/>
+              <line x1="44" y1="90" x2="146" y2="90" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3"/>
+              <ellipse cx="75" cy="77" rx="18" ry="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+              <ellipse cx="115" cy="77" rx="18" ry="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+              <text x="95" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#16a34a">Kukusan A (Air Mendidih)</text>
+              <text x="95" y="167" text-anchor="middle" font-size="10" fill="#5a677d">Mengembang Sempurna</text>
+
+              <!-- Kukusan B -->
+              <path d="M214 52 Q265 28 316 52" stroke="#475569" stroke-width="2.5" fill="#e2e8f0"/>
+              <rect x="214" y="52" width="102" height="82" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+              <rect x="216" y="104" width="98" height="28" fill="#93c5fd" fill-opacity="0.4"/>
+              <line x1="214" y1="90" x2="316" y2="90" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3"/>
+              <ellipse cx="245" cy="85" rx="18" ry="4.5" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+              <ellipse cx="285" cy="85" rx="18" ry="4.5" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+              <text x="265" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">Kukusan B (Air Dingin)</text>
+              <text x="265" y="167" text-anchor="middle" font-size="10" fill="#5a677d">Bantat / Tidak Mengembang</text>
+            </svg>
+          `
+        }
+      };
+
+      /* =========================================================
+         BANK 50 SOAL PSAS PKWU KELAS XII
+         (k = kunci terenkripsi: (idx + 7) * 3)
+         ========================================================= */
+      const encodeKey = (idx) => (idx + 7) * 3;
+      const decodeKey = (code) => Math.round(code / 3) - 7;
+
+      const questionGroups = [
+        // KELOMPOK 1: Kerajinan Mancanegara & Perancangan (No. 1 - 11)
+        {
+          groupId: "kerajinan-mancanegara",
+          shuffleWithin: true,
+          items: [
+            {
+              topic: "Kerajinan Mancanegara",
+              imgBase: "soal-pkwu-1",
+              visualKey: "bidri",
+              q: "Perhatikan gambar kerajinan logam berukir dari India yang dihiasi ornamen alami dan mitos religi berikut!<br>Nama kerajinan logam berwarna gelap dengan tatahan perak tersebut adalah ....",
+              options: [
+                "Celadon",
+                "Bidri",
+                "Cloisonne",
+                "Damaskus",
+                "Terracotta"
+              ],
+              k: encodeKey(1),
+              formula: "Kerajinan Logam Tatahan Perak — Bidar, India",
+              steps: "<strong>Bidri</strong> adalah kerajinan logam campuran seng dan tembaga berwarna hitam pekat dengan hiasan tatahan perak berukir motif alami dan religius khas daerah Bidar, India."
+            },
+            {
+              topic: "Kerajinan Mancanegara",
+              q: "Setiap negara memiliki ciri khas produk kerajinan yang berbeda-beda, seperti kerajinan Jepang yang minimalis dan presisi serta kerajinan Amerika Latin yang berwarna cerah. Faktor utama yang paling memengaruhi perbedaan ciri khas kerajinan mancanegara tersebut adalah ....",
+              options: [
+                "harga jual di pasar internasional dan biaya ekspor",
+                "kondisi geografis, ketersediaan bahan alam lokal, serta nilai budaya dan tradisi masyarakat setempat",
+                "penggunaan mesin pabrik berteknologi tinggi yang seragam di seluruh dunia",
+                "tingkat pendidikan formal para perajin di perkotaan",
+                "aturan pajak impor barang seni dari negara tetangga"
+              ],
+              k: encodeKey(1),
+              formula: "Faktor Pembentuk Karakteristik Kerajinan",
+              steps: "Ciri khas kerajinan setiap negara sangat dipengaruhi oleh <strong>kondisi geografis, ketersediaan sumber daya bahan alam lokal, serta nilai budaya dan tradisi</strong> yang berkembang di daerah tersebut."
+            },
+            {
+              topic: "Kerajinan Mancanegara",
+              q: "Kerajinan logam yang berkembang di kawasan Timur Tengah (seperti teko kuningan, nampan tembaga, dan lampu hias) memiliki ciri khas utama yang membedakannya dari kerajinan wilayah lain, yaitu ....",
+              options: [
+                "menggunakan bahan dasar kertas lipat tanpa sambungan",
+                "didominasi ukiran kaligrafi Arab dan motif geometris atau arabes yang rumit dan simetris",
+                "berbentuk patung manusia dan hewan berukuran raksasa",
+                "menggunakan pewarna sintetis neon yang menyala dalam gelap",
+                "selalu dibuat dari tanah liat putih yang dibakar suhu rendah"
+              ],
+              k: encodeKey(1),
+              formula: "Ciri Khas Kerajinan Logam Timur Tengah",
+              steps: "Kerajinan logam Timur Tengah menonjolkan detail ukiran <strong>kaligrafi Arab</strong> serta <strong>motif geometris dan arabes</strong> yang simetris dan rumit."
+            },
+            {
+              topic: "Kerajinan Mancanegara",
+              imgBase: "soal-pkwu-4",
+              visualKey: "matryoshka",
+              q: "Perhatikan gambar boneka kayu bertumpuk yang menjadi suvenir khas Rusia berikut!<br>Nama kerajinan pada gambar tersebut adalah ....",
+              options: [
+                "Kokeshi",
+                "Daruma",
+                "Matryoshka",
+                "Marionette",
+                "Kachina"
+              ],
+              k: encodeKey(2),
+              formula: "Suvenir Boneka Kayu Bertumpuk Rusia",
+              steps: "<strong>Matryoshka</strong> adalah boneka kayu berongga khas Rusia yang dapat dibuka dan berisi boneka-boneka serupa dengan ukuran semakin kecil di dalamnya."
+            },
+            {
+              topic: "Kerajinan Mancanegara",
+              q: "Sebelum menciptakan produk kerajinan baru yang terinspirasi dari budaya mancanegara, seorang wirausahawan perlu melakukan analisis ragam budaya mancanegara. Kegiatan ini penting dilakukan karena bertujuan untuk ....",
+              options: [
+                "meniru mentah-mentah seluruh produk luar negeri tanpa modifikasi apa pun",
+                "memahami nilai filosofis dan estetika budaya asal, menghindari penyalahgunaan simbol sakral, serta menggali ide pengembangan desain",
+                "memastikan produk tidak menggunakan bahan baku lokal sama sekali",
+                "menekan biaya promosi dengan menghapus identitas budaya produk",
+                "membatasi kreativitas perajin agar hanya membuat satu jenis bentuk"
+              ],
+              k: encodeKey(1),
+              formula: "Pentingnya Analisis Ragam Budaya Mancanegara",
+              steps: "Analisis ragam budaya penting untuk <strong>memahami filosofi dan estetika desain</strong>, menghormati simbol sakral budaya lain, sekaligus menemukan inspirasi modifikasi produk."
+            },
+            {
+              topic: "Kerajinan Mancanegara",
+              imgBase: "soal-pkwu-6",
+              visualKey: "chullo",
+              q: "Perhatikan gambar topi rajut wol alpaka berpenutup telinga berikut!<br>Seorang siswa yang tinggal di dataran tinggi Dieng (berhawa dingin) berencana menjadikan kerajinan tersebut sebagai acuan produk kriya lokal. Nama kriya pada gambar dan daerah asalnya adalah ....",
+              options: [
+                "Sombrero dari Meksiko",
+                "Ushanka dari Siberia",
+                "Chullo dari Pegunungan Andes (Peru/Bolivia)",
+                "Fedora dari Italia",
+                "Beret dari Prancis"
+              ],
+              k: encodeKey(2),
+              formula: "Chullo — Topi Rajut Pegunungan Andes",
+              steps: "<strong>Chullo</strong> adalah topi rajut berbahan wol alpaka dengan penutup telinga yang berasal dari kawasan <strong>Pegunungan Andes (Peru/Bolivia)</strong> untuk melindungi kepala dan telinga dari udara dingin."
+            },
+            {
+              topic: "Kerajinan Mancanegara",
+              q: "Kerajinan keramik asal Tiongkok yang terkenal di seluruh dunia sejak era Dinasti Ming memiliki ciri khas bahan tanah liat kaolin halus, permukaan mengilap, tembus cahaya tipis, dan dihiasi lukisan motif klasik berwarna biru di atas dasar putih. Nama kerajinan tersebut adalah ....",
+              options: [
+                "Gerabah terakota",
+                "Porselen biru-putih (Blue and White Porcelain)",
+                "Keramik raku",
+                "Kriya anyaman bambu",
+                "Logam tatahan bidri"
+              ],
+              k: encodeKey(1),
+              formula: "Keramik Kaolin Khas Tiongkok",
+              steps: "Keramik berkualitas tinggi berbahan kaolin halus dengan lukisan kobalt biru di atas dasar putih glasir mengilap dikenal sebagai <strong>Porselen biru-putih</strong>."
+            },
+            {
+              topic: "Perancangan Produk Kerajinan",
+              q: "Dalam tahapan perancangan produk kerajinan terinspirasi budaya mancanegara, tahap awal yang dilakukan adalah penelitian (<i>research</i>). Tujuan utama dilakukannya penelitian dalam perancangan tersebut adalah ....",
+              options: [
+                "langsung memproduksi barang dalam jumlah ribuan unit",
+                "mengidentifikasi bahan baku, teknik pembuatan, kebutuhan pasar, dan karakteristik produk acuan",
+                "menghitung keuntungan bersih setelah seluruh barang terjual habis",
+                "menentukan sanksi bagi pesaing usaha yang meniru produk",
+                "mencari pinjaman modal bank sebelum memiliki ide produk"
+              ],
+              k: encodeKey(1),
+              formula: "Tahap Penelitian (Research) Perancangan",
+              steps: "Penelitian awal bertujuan untuk <strong>mengidentifikasi bahan, teknik pembuatan, kebutuhan konsumen, serta karakteristik produk acuan</strong> sebelum membuat rancangan desain."
+            },
+            {
+              topic: "Perancangan Produk Kerajinan",
+              q: "Sebelum memproduksi kerajinan dalam jumlah banyak, seorang perajin membuat satu buah contoh model awal terlebih dahulu. Pembuatan prototipe dalam perancangan produk kerajinan sangat penting karena berfungsi untuk ....",
+              options: [
+                "menggantikan seluruh rencana desain yang sudah disepakati",
+                "menguji bentuk, ukuran, kenyamanan, fungsi produk, serta menemukan kesalahan sebelum produksi massal",
+                "menaikkan harga jual produk agar menjadi barang antik",
+                "menghemat waktu dengan melewati proses pemeriksaan kualitas",
+                "memenuhi syarat administrasi ekspor barang ke luar negeri"
+              ],
+              k: encodeKey(1),
+              formula: "Fungsi Prototipe dalam Perancangan",
+              steps: "Prototipe berfungsi untuk <strong>menguji bentuk dan fungsi produk serta mendeteksi kekurangan/kesalahan</strong> sebelum memasuki tahap produksi massal."
+            },
+            {
+              topic: "Perancangan Produk Kerajinan",
+              q: "Perkembangan kerajinan di era modern menunjukkan pergeseran karakteristik dibandingkan kerajinan tradisional murni. Ciri khas utama produk kerajinan era modern adalah ....",
+              options: [
+                "hanya boleh digunakan untuk ritual adat dan upacara keagamaan",
+                "dibuat sangat berat dan rumit tanpa memperhatikan kenyamanan pengguna",
+                "memenuhi kebutuhan sehari-hari dengan mengutamakan fungsi praktis (ergonomis) yang dipadukan dengan nilai keindahan",
+                "melarang penggunaan alat bantu modern dalam proses penyelesaian (finishing)",
+                "tidak memperhatikan selera konsumen maupun tren pasar"
+              ],
+              k: encodeKey(2),
+              formula: "Karakteristik Kerajinan Era Modern",
+              steps: "Kerajinan era modern (seperti tas laptop anyaman atau wadah tisu bambu) dibuat untuk <strong>memenuhi kebutuhan sehari-hari dengan mengutamakan fungsi praktis dan keindahan</strong>."
+            },
+            {
+              topic: "Perancangan Produk Kerajinan",
+              q: "Model awal produk dalam bentuk tiga dimensi (3D) yang dibuat menyerupai wujud asli produk untuk keperluan uji coba bentuk, proporsi, dan fungsi sebelum diproduksi secara massal disebut ....",
+              options: [
+                "sketsa dua dimensi",
+                "prototipe (prototype)",
+                "kemasan sekunder",
+                "analisis SWOT",
+                "brosur pemasaran"
+              ],
+              k: encodeKey(1),
+              formula: "Definisi Prototipe (Prototype)",
+              steps: "Model fisik tiga dimensi yang dibuat sebagai purwarupa uji coba sebelum produksi massal disebut <strong>prototipe (prototype)</strong>."
+            }
+          ]
+        },
+
+        // KELOMPOK 2: Rekayasa Teknologi Tepat Guna — Turbidimeter (No. 12 - 27)
+        {
+          groupId: "rekayasa-turbidimeter",
+          shuffleWithin: true,
+          items: [
+            {
+              topic: "Konsep Kualitas Air & Turbidimeter",
+              q: "Dalam pengujian kualitas air untuk kebutuhan rumah tangga maupun budi daya ikan, parameter kualitas air dibagi menjadi faktor fisik, kimia, dan biologi. Kelompok parameter berikut yang seluruhnya termasuk <strong>faktor fisik</strong> kualitas air adalah ....",
+              options: [
+                "derajat keasaman (pH), kadar oksigen terlarut (DO), dan kandungan amonia",
+                "jumlah bakteri E. coli, kandungan plankton, dan lumut",
+                "kekeruhan (turbidity), suhu, warna, dan bau air",
+                "kadar logam berat timbal, merkuri, dan kesadahan air",
+                "kandungan nitrat, fosfat, dan salinitas (kadar garam)"
+              ],
+              k: encodeKey(2),
+              formula: "Parameter Fisik Kualitas Air",
+              steps: "<strong>Kekeruhan, suhu, warna, dan bau</strong> dapat diamati secara fisik sehingga termasuk faktor fisik kualitas air (sedangkan pH dan DO termasuk faktor kimia)."
+            },
+            {
+              topic: "Sistem Turbidimeter",
+              q: "Turbidimeter merupakan alat rekayasa teknologi tepat guna untuk mengukur tingkat kekeruhan air. Komponen utama penyusun sistem turbidimeter berbasis sensor dan mikrokontroler terdiri atas ....",
+              options: [
+                "sumber cahaya (LED inframerah), detektor cahaya (fototransistor/fotodioda), wadah sampel air, mikrokontroler, dan layar penampil",
+                "panel surya, pompa air bertekanan tinggi, baling-baling aerator, dan selang pembuangan",
+                "elektroda kaca pH, larutan penyangga (buffer), termometer air raksa, dan pipet tetes",
+                "sensor ultrasonik, motor servo, roda penggerak, dan modul Bluetooth",
+                "pemanas air (heater), kipas pendingin, saklar mekanik, dan sekring"
+              ],
+              k: encodeKey(0),
+              formula: "Komponen Utama Sistem Turbidimeter",
+              steps: "Sistem turbidimeter tersusun atas <strong>LED inframerah (pemancar cahaya), fototransistor (penerima cahaya), wadah sampel, mikrokontroler, dan layar LCD/OLED</strong>."
+            },
+            {
+              topic: "Prinsip Kerja Turbidimeter",
+              q: "Prinsip kerja utama alat turbidimeter dalam menentukan tingkat kekeruhan suatu sampel air adalah ....",
+              options: [
+                "mengukur besarnya arus listrik yang mengalir melalui ion garam terlarut di dalam air",
+                "memancarkan berkas cahaya ke sampel air lalu mendeteksi intensitas cahaya yang diteruskan atau dihamburkan oleh partikel tersuspensi",
+                "menimbang selisih massa air sebelum dan sesudah disaring menggunakan kertas saring",
+                "mendeteksi perubahan warna kertas lakmus yang dicelupkan ke dalam sampel air",
+                "mengukur kecepatan gelombang bunyi yang dipantulkan oleh dasar wadah air"
+              ],
+              k: encodeKey(1),
+              formula: "Prinsip Optik Turbidimeter",
+              steps: "Turbidimeter bekerja dengan <strong>memancarkan cahaya ke dalam sampel air dan mengukur intensitas cahaya yang diteruskan atau dihamburkan</strong> oleh partikel tersuspensi."
+            },
+            {
+              topic: "Komponen Optik Turbidimeter",
+              q: "Pada rangkaian sensor turbidimeter, setelah berkas cahaya dipancarkan melewati sampel air, cahaya yang berhasil menembus atau terhambur akan diterima dan diubah menjadi sinyal listrik oleh komponen ....",
+              options: [
+                "LED inframerah",
+                "resistor tetap",
+                "fototransistor atau fotodioda",
+                "layar LCD 16x2",
+                "kabel jumper"
+              ],
+              k: encodeKey(2),
+              formula: "Detektor Penerima Cahaya",
+              steps: "<strong>Fototransistor</strong> (atau fotodioda) bertugas menangkap cahaya yang melewati sampel air dan mengubah intensitas cahaya tersebut menjadi sinyal listrik."
+            },
+            {
+              topic: "Sumber Cahaya Turbidimeter",
+              q: "Pada sensor kekeruhan air (turbidimeter), sumber cahaya yang paling umum digunakan adalah <strong>LED inframerah (IR)</strong> dibandingkan LED cahaya tampak. Alasan teknis pemilihan LED inframerah adalah ....",
+              options: [
+                "cahaya inframerah terlihat paling menyilaukan oleh mata manusia",
+                "panjang gelombang inframerah meminimalkan gangguan akibat warna asli air dan zat organik terlarut sehingga pembacaan lebih akurat",
+                "sinar inframerah mampu membunuh seluruh bakteri patogen di dalam sampel air",
+                "LED inframerah tidak membutuhkan sumber tegangan listrik sama sekali",
+                "sinar inframerah dapat sekaligus mengukur suhu dan tekanan udara"
+              ],
+              k: encodeKey(1),
+              formula: "Keunggulan LED Inframerah pada Turbidimeter",
+              steps: "<strong>LED inframerah</strong> dipilih karena pengukurannya <strong>tidak mudah terganggu oleh warna air dan zat organik terlarut</strong>."
+            },
+            {
+              topic: "Mekanisme Penghamburan Cahaya",
+              q: "Ketika berkas cahaya melewati air yang mengandung partikel tersuspensi (seperti lumpur halus atau mikroorganisme), partikel tersebut membelokkan arah rambat cahaya ke berbagai arah (mekanisme penghamburan cahaya). Sumber cahaya yang dimanfaatkan pada turbidimeter untuk mekanisme ini adalah ....",
+              options: [
+                "lampu pijar filamen tegangan tinggi",
+                "LED inframerah (IR LED)",
+                "sinar ultraviolet (UV-C)",
+                "laser pemotong logam",
+                "cahaya matahari langsung"
+              ],
+              k: encodeKey(1),
+              formula: "Sumber Cahaya Penghamburan (Nephelometry)",
+              steps: "Sensor kekeruhan memanfaatkan <strong>LED inframerah</strong> sebagai sumber berkas cahaya yang akan dihamburkan atau diserap oleh partikel tersuspensi."
+            },
+            {
+              topic: "Komponen Optik Turbidimeter",
+              q: "Saat sampel air yang sangat keruh diuji dengan turbidimeter, partikel tersuspensi menghalangi dan menghamburkan sebagian besar berkas cahaya. Akibatnya, intensitas cahaya yang sampai ke komponen penerima cahaya (<strong>fototransistor</strong>) akan ....",
+              options: [
+                "meningkat drastis hingga melebihi cahaya sumbernya",
+                "jauh lebih sedikit dibandingkan saat menguji air jernih",
+                "tetap konstan tanpa dipengaruhi kondisi air",
+                "berubah menjadi gelombang suara ultrasonik",
+                "membuat LED pemancar otomatis padam"
+              ],
+              k: encodeKey(1),
+              formula: "Hubungan Kekeruhan dengan Cahaya Diterima",
+              steps: "Semakin keruh air, semakin banyak cahaya yang terhalang/terhambur oleh partikel sehingga cahaya yang diterima <strong>fototransistor</strong> menjadi <strong>jauh lebih sedikit</strong>."
+            },
+            {
+              topic: "Dampak Kekeruhan Air",
+              q: "Limbah erosi tanah dan buangan tambang menyebabkan tingkat kekeruhan air sungai meningkat sangat tinggi dalam jangka waktu lama. Dampak negatif yang paling mungkin terjadi pada ekosistem perairan tersebut adalah ....",
+              options: [
+                "kadar oksigen terlarut meningkat tajam karena partikel lumpur menghasilkan oksigen",
+                "cahaya matahari sulit menembus air sehingga fotosintesis tumbuhan air terhambat dan oksigen terlarut menurun",
+                "seluruh bakteri patogen mati sehingga air sungai langsung layak diminum tanpa dimasak",
+                "populasi ikan pemakan tumbuhan berkembang biak lebih cepat daripada biasanya",
+                "suhu dasar sungai menjadi sangat panas akibat pantulan cahaya dari permukaan"
+              ],
+              k: encodeKey(1),
+              formula: "Dampak Ekologis Kekeruhan Tinggi",
+              steps: "Kekeruhan tinggi menghalangi penetrasi cahaya matahari ke dalam air sehingga <strong>fotosintesis tumbuhan air terhambat</strong> dan pasokan oksigen terlarut berkurang."
+            },
+            {
+              topic: "Pengolahan Sinyal Turbidimeter",
+              q: "Sinyal tegangan listrik yang dihasilkan oleh modul sensor turbidity bersifat analog (kontinu), sedangkan mikrokontroler bekerja menggunakan data biner digital. Komponen internal pada mikrokontroler yang berfungsi mengubah sinyal analog menjadi data digital adalah ....",
+              options: [
+                "PWM (Pulse Width Modulation)",
+                "ADC (Analog-to-Digital Converter)",
+                "DAC (Digital-to-Analog Converter)",
+                "LED (Light Emitting Diode)",
+                "USB (Universal Serial Bus)"
+              ],
+              k: encodeKey(1),
+              formula: "Konversi Sinyal Analog ke Digital",
+              steps: "<strong>ADC (Analog-to-Digital Converter)</strong> adalah blok rangkaian di dalam mikrokontroler yang mengubah tegangan analog dari pin sensor menjadi nilai digital."
+            },
+            {
+              topic: "Satuan & Analisis Kekeruhan (NTU)",
+              q: "Hasil pengukuran tiga sampel air dengan turbidimeter adalah Sampel A = 5 NTU, Sampel B = 120 NTU, dan Sampel C = 40 NTU. Analisis hubungan tingkat kekeruhan air dengan nilai NTU yang tepat sehingga menghasilkan urutan dari paling jernih sampai paling keruh adalah ....",
+              options: [
+                "A - B - C",
+                "A - C - B",
+                "B - A - C",
+                "C - A - B",
+                "B - C - A"
+              ],
+              k: encodeKey(1),
+              formula: "Nilai NTU Berbanding Lurus dengan Kekeruhan",
+              steps: "Semakin tinggi nilai <strong>NTU</strong>, semakin keruh airnya. Jadi urutan dari paling jernih (NTU terkecil) ke paling keruh (NTU terbesar) adalah <strong>A (5 NTU) - C (40 NTU) - B (120 NTU)</strong>."
+            },
+            {
+              topic: "Komponen & Perakitan Turbidimeter",
+              imgBase: "soal-pkwu-22",
+              visualKey: "arduinoUno",
+              q: "Perhatikan gambar papan sirkuit mikrokontroler berikut!<br>Nama dan fungsi utama komponen pada gambar dalam rangkaian turbidimeter adalah ....",
+              options: [
+                "Sensor turbidity; mendeteksi partikel lumpur secara langsung",
+                "Arduino Uno; mengolah data sinyal dari sensor dan mengirim hasilnya ke layar tampilan",
+                "Modul catu daya; mengubah arus AC rumah tangga menjadi arus DC",
+                "Layar OLED; menampilkan grafik kekeruhan air dalam satuan NTU",
+                "Potensiometer; mengatur tingkat kecerahan lampu ruangan"
+              ],
+              k: encodeKey(1),
+              formula: "Mikrokontroler Arduino Uno",
+              steps: "Gambar menunjukkan papan mikrokontroler <strong>Arduino Uno</strong> yang berfungsi sebagai otak pemroses data sinyal dari sensor turbidity untuk ditampilkan ke layar."
+            },
+            {
+              topic: "Komponen & Perakitan Turbidimeter",
+              imgBase: "soal-pkwu-23",
+              visualKey: "turbiditySensor",
+              q: "Perhatikan gambar sensor beserta modul penguat sinyalnya berikut!<br>Jenis sensor yang ditunjukkan pada gambar tersebut adalah ....",
+              options: [
+                "sensor ultrasonik HC-SR04",
+                "sensor kekeruhan air (turbidity sensor)",
+                "sensor suhu dan kelembapan DHT11",
+                "sensor kadar keasaman (pH meter)",
+                "sensor ketinggian air (water level)"
+              ],
+              k: encodeKey(1),
+              formula: "Sensor Kekeruhan Air (Turbidity Sensor)",
+              steps: "Gambar tersebut adalah <strong>sensor kekeruhan air (turbidity sensor)</strong> yang terdiri dari probe optik dan modul amplifier berpotensiometer."
+            },
+            {
+              topic: "Komponen & Perakitan Turbidimeter",
+              q: "Perhatikan daftar komponen elektronik berikut:<br>(1) Papan Arduino Uno<br>(2) Sensor Turbidity dan modul amplifier<br>(3) Motor stepper dan driver L298N<br>(4) Kabel jumper dan layar LCD/OLED<br>(5) Sensor detak jantung MAX30102<br>Kombinasi komponen yang tepat untuk merakit alat turbidimeter berbasis sensor dan mikrokontroler adalah ....",
+              options: [
+                "(1), (2), dan (3)",
+                "(1), (2), dan (4)",
+                "(1), (3), dan (5)",
+                "(2), (3), dan (5)",
+                "(3), (4), dan (5)"
+              ],
+              k: encodeKey(1),
+              formula: "Perangkat Keras Turbidimeter",
+              steps: "Rangkaian turbidimeter menggunakan <strong>(1) Arduino Uno, (2) Sensor Turbidity + modul amplifier, dan (4) Kabel jumper serta layar penampil</strong>."
+            },
+            {
+              topic: "Komponen & Perakitan Turbidimeter",
+              q: "Modul amplifier sensor turbidity memiliki pin <strong>A</strong>, <strong>G</strong>, dan <strong>V</strong>. Cara menghubungkan ketiga pin tersebut ke papan Arduino Uno yang benar adalah ....",
+              options: [
+                "Pin A ke GND, Pin G ke 5V, dan Pin V ke pin Analog A0",
+                "Pin A ke pin Digital D13, Pin G ke 3.3V, dan Pin V ke RESET",
+                "Pin A ke pin Analog (A0), Pin G ke GND, dan Pin V ke pin 5V",
+                "Pin A ke 5V, Pin G ke pin Analog A0, dan Pin V ke GND",
+                "Ketiga pin A, G, dan V seluruhnya dihubungkan ke pin GND"
+              ],
+              k: encodeKey(2),
+              formula: "Wiring Pin A, G, V ke Arduino Uno",
+              steps: "Pin <strong>A</strong> (Analog Output) dihubungkan ke pin <strong>A0</strong>, Pin <strong>G</strong> (Ground) ke <strong>GND</strong>, dan Pin <strong>V</strong> (VCC/Power) ke pin <strong>5V</strong> pada Arduino Uno."
+            },
+            {
+              topic: "Komponen & Perakitan Turbidimeter",
+              imgBase: "soal-pkwu-26",
+              visualKey: "jumperCable",
+              q: "Perhatikan gambar kabel penghubung berwarna-warni dengan dua jenis ujung konektor berbeda berikut!<br>Jenis kabel penghubung pada gambar tersebut adalah ....",
+              options: [
+                "kabel jumper male to male",
+                "kabel jumper female to female",
+                "kabel jumper male to female",
+                "kabel koaksial antena",
+                "kabel HDMI"
+              ],
+              k: encodeKey(2),
+              formula: "Kabel Jumper Male to Female",
+              steps: "Kabel penghubung dengan satu sisi berujung pin jarum (<i>male</i>) dan sisi lainnya berujung soket lubang (<i>female</i>) disebut <strong>kabel jumper male to female</strong>."
+            },
+            {
+              topic: "Komponen & Perakitan Turbidimeter",
+              q: "Dalam proses perakitan turbidimeter tanpa menggunakan <i>breadboard</i>, kabel jumper <i>male to female</i> sangat diperlukan. Fungsi kabel jumper <i>male to female</i> pada perakitan tersebut adalah ....",
+              options: [
+                "menghubungkan sumber listrik PLN 220V langsung ke pin analog Arduino",
+                "menghubungkan pin header menonjol (male) pada modul sensor turbidity menggunakan ujung female ke soket pin (female) Arduino Uno menggunakan ujung male",
+                "menggantikan fungsi mikrokontroler dalam menghitung rumus konversi tegangan ke NTU",
+                "menyambungkan dua kabel yang sama-sama memiliki ujung jarum menonjol",
+                "memperkuat sinyal cahaya inframerah di dalam tabung sampel air"
+              ],
+              k: encodeKey(1),
+              formula: "Fungsi Jumper Male to Female",
+              steps: "Ujung <strong>female</strong> menancap ke pin menonjol (<i>male</i>) pada modul sensor turbidity, sedangkan ujung <strong>male</strong> menancap ke soket header (<i>female</i>) pada papan Arduino Uno."
+            }
+          ]
+        },
+
+        // KELOMPOK 3: Budi Daya Wirausaha Hijau & 4M+1E (No. 28 - 34)
+        {
+          groupId: "wirausaha-hijau",
+          shuffleWithin: true,
+          items: [
+            {
+              topic: "Wirausaha Hijau & 4M+1E",
+              q: "Seorang pembudidaya ikan dan peternak membuang air kolam yang bercampur sisa pakan dan kotoran langsung ke aliran sungai yang dipakai warga sekitar. Prinsip wirausaha hijau yang dilanggar oleh pelaku usaha tersebut adalah ....",
+              options: [
+                "usaha harus menjual produknya secara daring di lokapasar",
+                "usaha wajib mengelola limbah agar tidak mencemari lingkungan serta menjaga keseimbangan ekosistem",
+                "usaha harus memiliki banyak cabang di berbagai kota",
+                "usaha harus memiliki branding kemasan yang mewah",
+                "harga produk harus ditetapkan semurah mungkin"
+              ],
+              k: encodeKey(1),
+              formula: "Prinsip Pengelolaan Limbah Wirausaha Hijau",
+              steps: "Pelaku wirausaha hijau berkewajiban <strong>mengelola limbah usaha agar tidak mencemari lingkungan dan menjaga keseimbangan ekosistem</strong> sekitar."
+            },
+            {
+              topic: "Wirausaha Hijau & 4M+1E",
+              imgBase: "soal-pkwu-29",
+              visualKey: "minaPadi",
+              q: "Perhatikan gambar lahan sawah yang dimanfaatkan untuk menanam padi sekaligus memelihara ikan berikut!<br>Nama model sistem budi daya ekosistem hijau pada gambar tersebut adalah ....",
+              options: [
+                "Hidroponik sistem DFT",
+                "Akuaponik bertingkat",
+                "Mina padi",
+                "Monokultur intensif",
+                "Tumpang sari palawija"
+              ],
+              k: encodeKey(2),
+              formula: "Sistem Budi Daya Mina Padi",
+              steps: "<strong>Mina padi</strong> adalah sistem budi daya terpadu di lahan sawah yang memadukan penanaman padi sekaligus pemeliharaan ikan dalam satu ekosistem yang saling menguntungkan."
+            },
+            {
+              topic: "Wirausaha Hijau & 4M+1E",
+              q: "Sebuah usaha budi daya ikan mengganti pompa dan aerator berbahan bakar solar (diesel) dengan aerator bertenaga panel surya guna mengurangi emisi karbon. Dalam konsep <strong>4M+1E</strong>, tindakan pembaruan peralatan tersebut termasuk ke dalam aspek ....",
+              options: [
+                "Man (Sumber daya manusia)",
+                "Money (Modal usaha)",
+                "Material (Bahan baku)",
+                "Machine (Mesin dan peralatan)",
+                "Method (Metode kerja)"
+              ],
+              k: encodeKey(3),
+              formula: "Aspek Machine dalam 4M+1E",
+              steps: "Penggantian mesin pompa diesel menjadi aerator panel surya berkaitan langsung dengan alat/teknologi produksi sehingga termasuk aspek <strong>Machine</strong>."
+            },
+            {
+              topic: "Wirausaha Hijau & 4M+1E",
+              q: "Hasil pengujian tanah dasar pada calon kolam lele menunjukkan kondisi tanah yang terlalu asam (pH rendah). Langkah operasional yang paling tepat dilakukan pembudidaya sebelum pengisian air dan penebaran benih adalah ....",
+              options: [
+                "langsung menebar benih lele dalam jumlah dua kali lipat",
+                "melakukan pengapuran dasar kolam menggunakan kapur pertanian (dolomit) untuk menetralkan pH tanah",
+                "menambahkan garam dapur dalam jumlah besar ke tanah kering",
+                "membuang seluruh lapisan tanah kolam dan menggantinya dengan pasir",
+                "memberikan pakan pelet berprotein tinggi ke dasar tanah kolam"
+              ],
+              k: encodeKey(1),
+              formula: "Pengapuran Tanah Kolam Asam",
+              steps: "Tanah dasar kolam yang ber-pH asam dinetralkan dengan cara <strong>pengapuran menggunakan kapur pertanian/dolomit</strong> agar pH air stabil saat kolam diisi."
+            },
+            {
+              topic: "Wirausaha Hijau & 4M+1E",
+              q: "Sebuah kelompok wirausaha menjual paket produk olahan lele siap masak yang dipadukan bersama satu kantong pupuk kompos organik hasil pengolahan limbah kolam dengan harga paket lebih hemat. Strategi pemasaran yang diterapkan adalah ....",
+              options: [
+                "Price skimming",
+                "Product bundling (penjualan paket gabungan produk)",
+                "Penetration pricing",
+                "Direct selling tanpa kemasan",
+                "Exclusive distribution"
+              ],
+              k: encodeKey(1),
+              formula: "Strategi Product Bundling",
+              steps: "Menggabungkan dua produk berbeda dalam satu paket penjualan dengan harga khusus yang lebih hemat disebut strategi <strong>product bundling</strong>."
+            },
+            {
+              topic: "Wirausaha Hijau & 4M+1E",
+              q: "Saat musim hujan, jumlah ikan lele di kolam terbuka berkurang drastis akibat masuknya predator alami (seperti katak dan ular air) serta luapan air kolam. Dalam konsep <strong>4M+1E</strong>, masalah ini termasuk aspek dan tindakan yang tepat yaitu ....",
+              options: [
+                "Method; mempercepat waktu panen meskipun ukuran ikan masih kecil",
+                "Man; menambah jumlah pekerja jaga malam",
+                "Environment; memasang jaring/waring penutup kolam serta meninggikan pematang dan memasang saringan pada saluran pembuangan",
+                "Machine; membeli aerator baru berdaya besar",
+                "Material; mengganti jenis pakan apung menjadi pakan tenggelam"
+              ],
+              k: encodeKey(2),
+              formula: "Aspek Environment dalam 4M+1E",
+              steps: "Gangguan predator dan luapan air hujan merupakan faktor lingkungan (<strong>Environment</strong>) yang diatasi dengan memasang jaring pelindung serta meninggikan pematang kolam."
+            },
+            {
+              topic: "Wirausaha Hijau & 4M+1E",
+              q: "Saat akan memilih bibit lele maupun anak ayam (DOC) untuk budi daya, ditemukan beberapa bak berisi bibit dengan kondisi berbeda-beda: sebagian lesu dan tidak seragam, sementara lainnya bergerak lincah dan bebas cacat. Keputusan yang paling tepat sesuai aspek <strong>Material</strong> adalah ....",
+              options: [
+                "memilih bibit yang lesu karena harganya jauh lebih murah",
+                "mencampur semua bibit dari seluruh bak tanpa seleksi",
+                "menyeleksi dan hanya memilih bibit yang sehat, gerakan lincah, bebas cacat fisik, serta ukuran seragam guna menekan angka kematian",
+                "membeli bibit yang ukurannya paling kecil saja meskipun pasif",
+                "menunda pembelian bibit hingga musim panen berakhir"
+              ],
+              k: encodeKey(2),
+              formula: "Seleksi Bibit pada Aspek Material",
+              steps: "Pengelolaan aspek <strong>Material</strong> yang baik menuntut pemilihan bibit berkualitas unggul: <strong>sehat, lincah, bebas cacat, dan ukurannya seragam</strong>."
+            }
+          ]
+        },
+
+        // KELOMPOK 4: Pengolahan Pangan Oriental (No. 35 - 50)
+        {
+          groupId: "pangan-oriental",
+          shuffleWithin: true,
+          items: [
+            {
+              topic: "Ragam Pangan Oriental",
+              imgBase: "soal-pkwu-35",
+              visualKey: "menuPQ",
+              q: "Perhatikan gambar dua menu kuliner Asia (Menu P dan Menu Q) pada festival kuliner berikut!<br>Nama makanan beserta negara asal dari menu P dan Q berturut-turut adalah ....",
+              options: [
+                "P: Sushi dari Jepang; Q: Takoyaki dari Jepang",
+                "P: Gimbap dari Korea Selatan; Q: Dimsum dari Tiongkok",
+                "P: Spring roll dari Vietnam; Q: Toppoki dari Korea Selatan",
+                "P: Onigiri dari Jepang; Q: Bibimbap dari Korea Selatan",
+                "P: Lumpia dari Indonesia; Q: Ramen dari Jepang"
+              ],
+              k: encodeKey(1),
+              formula: "Identifikasi Menu P (Gimbap) & Menu Q (Dimsum)",
+              steps: "Menu P adalah <strong>Gimbap</strong> khas <strong>Korea Selatan</strong> (nasi gulung rumput laut berisi sayuran/daging), sedangkan Menu Q adalah <strong>Dimsum</strong> khas <strong>Tiongkok</strong> dalam kukusan bambu."
+            },
+            {
+              topic: "Karakteristik Pangan Oriental",
+              q: "Perhatikan perbandingan bumbu dua resep berikut:<br>&bull; <strong>Resep Capcay:</strong> bawang putih memar, jahe, saus tiram, kecap asin, minyak wijen, dimasak cepat.<br>&bull; <strong>Resep Sup Krim Eropa:</strong> mentega, tepung terigu (roux), susu/krim kental, pala, dimasak perlahan.<br>Berdasarkan perbandingan tersebut, ciri khas utama olahan pangan oriental adalah ....",
+              options: [
+                "selalu menggunakan produk olahan susu, keju, dan krim sebagai pengental kuah",
+                "mengandalkan bumbu segar (bawang putih, jahe) serta aneka saus fermentasi (kecap asin, saus tiram, minyak wijen) dengan teknik memasak cepat",
+                "tidak pernah menggunakan sayuran segar maupun rempah-rempah alami",
+                "seluruh hidangannya wajib dipanggang di dalam oven bersuhu tinggi",
+                "hanya mengandalkan garam dan merica tanpa tambahan saus penyedap"
+              ],
+              k: encodeKey(1),
+              formula: "Ciri Khas Bumbu & Teknik Pangan Oriental",
+              steps: "Masakan oriental identik dengan penggunaan <strong>bumbu segar (bawang putih, jahe) dan saus fermentasi (kecap asin, saus tiram, minyak wijen)</strong> dengan proses pemasakan cepat."
+            },
+            {
+              topic: "Ragam Pangan Oriental",
+              q: "Pada stan bazar makanan oriental disajikan daftar menu: (1) Pad Thai, (2) Bibimbap, (3) Ramen, dan (4) Dimsum. Pasangan menu dan negara asalnya yang paling tepat secara berurutan adalah ....",
+              options: [
+                "(1) Jepang, (2) Tiongkok, (3) Korea Selatan, (4) Thailand",
+                "(1) Thailand, (2) Korea Selatan, (3) Jepang, (4) Tiongkok",
+                "(1) Korea Selatan, (2) Thailand, (3) Tiongkok, (4) Jepang",
+                "(1) Tiongkok, (2) Jepang, (3) Thailand, (4) Korea Selatan",
+                "(1) Vietnam, (2) Korea Selatan, (3) Jepang, (4) Thailand"
+              ],
+              k: encodeKey(1),
+              formula: "Asal Negara Kuliner Oriental",
+              steps: "<strong>Pad Thai</strong> berasal dari Thailand, <strong>Bibimbap</strong> dari Korea Selatan, <strong>Ramen</strong> dari Jepang, dan <strong>Dimsum</strong> dari Tiongkok."
+            },
+            {
+              topic: "Ragam Pangan Oriental",
+              q: "Seorang pembeli bertanya mengapa roti kukus lembut berisi cokelat tetap dinamai <strong>bakpao</strong> meskipun isiannya bukan daging. Penjelasan yang tepat mengenai asal-usul nama <i>bakpao</i> adalah ....",
+              options: [
+                "kata bakpao berasal dari bahasa Jepang yang berarti roti panggang manis",
+                "kata bakpao berasal dari bahasa Hokkian, yaitu bak (daging) dan pao (bungkusan), karena awalnya berisi daging namun kini divariasikan dengan berbagai isian manis maupun gurih",
+                "kata bakpao merupakan singkatan dari bahasa Indonesia bakwan isi kelapa",
+                "kata bakpao berasal dari bahasa Korea yang berarti kue beras pedas",
+                "kata bakpao diambil dari nama penemu teknik fermentasi di Eropa"
+              ],
+              k: encodeKey(1),
+              formula: "Etimologi Kata Bakpao (Bahasa Hokkian)",
+              steps: "Dalam bahasa Hokkian, <strong>bak</strong> berarti daging dan <strong>pao</strong> berarti bungkusan. Seiring perkembangan kuliner, isian bakpao divariasikan menjadi kacang hijau, cokelat, keju, dan ayam."
+            },
+            {
+              topic: "Perencanaan Usaha Pangan Oriental",
+              q: "Sekelompok siswa berencana menjual produk olahan pangan oriental di sekolah. Urutan langkah perencanaan usaha pengolahan pangan yang tepat adalah ....",
+              options: [
+                "pengemasan dan promosi &rarr; pelaksanaan produksi &rarr; identifikasi ide &amp; peluang pasar &rarr; perencanaan resep",
+                "identifikasi ide &amp; peluang pasar &rarr; perencanaan resep, alat, bahan &amp; biaya &rarr; pelaksanaan produksi higienis &rarr; pengemasan dan promosi",
+                "pelaksanaan produksi &rarr; menghitung harga pokok penjualan &rarr; membeli bahan baku &rarr; menentukan ide produk",
+                "promosi produk jadi &rarr; mencari ide masakan &rarr; mengemas produk &rarr; menyiapkan alat masak",
+                "menghitung keuntungan bersih &rarr; menyusun resep &rarr; menjual produk &rarr; survei pasar"
+              ],
+              k: encodeKey(1),
+              formula: "Alur Perencanaan Usaha Pengolahan Pangan",
+              steps: "Urutan sistematisnya adalah: <strong>identifikasi ide &amp; peluang pasar &rarr; perencanaan resep, bahan, alat &amp; biaya &rarr; produksi higienis &rarr; pengemasan &amp; promosi</strong>."
+            },
+            {
+              topic: "Membuat & Mengemas Pangan Oriental",
+              q: `Perhatikan tabel kartu resep berikut!
+                <div class="recipe-card">
+                  <strong>Kartu Resep: Bakpao Isi Kacang Hijau (Hasil: 10 buah)</strong>
+                  <table>
+                    <tr><td>Tepung terigu protein rendah</td><td>200 gram</td></tr>
+                    <tr><td>Air hangat</td><td>110 ml</td></tr>
+                    <tr><td>Gula pasir</td><td>40 gram</td></tr>
+                    <tr><td>Ragi instan</td><td>1 sdt</td></tr>
+                    <tr><td>Minyak sayur</td><td>1 sdm</td></tr>
+                    <tr><td>Kacang hijau kupas halus</td><td>150 gram</td></tr>
+                  </table>
+                </div>
+                <br>Jika kelompok siswa mendapat pesanan sebanyak <strong>40 buah</strong> bakpao, maka kebutuhan <strong>tepung terigu</strong> dan <strong>ragi instan</strong> yang tepat adalah ....`,
+              options: [
+                "400 gram tepung dan 2 sdt ragi",
+                "600 gram tepung dan 3 sdt ragi",
+                "800 gram tepung dan 2 sdt ragi",
+                "800 gram tepung dan 4 sdt ragi",
+                "1.000 gram tepung dan 5 sdt ragi"
+              ],
+              k: encodeKey(3),
+              formula: "Faktor Pengali Resep = 40 / 10 = 4 kali",
+              steps: "Untuk membuat 40 buah bakpao dibutuhkan 4 kali lipat takaran resep (10 buah): tepung terigu = 4 &times; 200 g = <strong>800 gram</strong>, dan ragi instan = 4 &times; 1 sdt = <strong>4 sdt</strong>."
+            },
+            {
+              topic: "Membuat & Mengemas Pangan Oriental",
+              imgBase: "soal-pkwu-41",
+              visualKey: "kemasanBakpao",
+              q: "Perhatikan gambar perbandingan dua jenis kemasan bakpao berikut!<br>Alasan pemilihan <strong>Kemasan A</strong> sebagai strategi promosi dan pemasaran produk adalah ....",
+              options: [
+                "Kemasan A membuat harga jual menjadi jauh di bawah biaya produksi",
+                "Kemasan A mampu melindungi produk dari kontaminasi sekaligus membangun citra profesional, menarik minat beli, dan memuat informasi lengkap bagi konsumen",
+                "Kemasan A tidak memerlukan proses pengemasan yang higienis",
+                "Kemasan B terlalu mewah sehingga membuat konsumen ragu membeli",
+                "Kemasan A membuat bakpao tidak perlu disimpan di tempat bersih"
+              ],
+              k: encodeKey(1),
+              formula: "Fungsi Kemasan sebagai Strategi Promosi",
+              steps: "<strong>Kemasan A</strong> melindungi kehigienisan produk sekaligus berfungsi sebagai media promosi melalui desain menarik dan informasi lengkap (komposisi, izin edar, tanggal kedaluwarsa)."
+            },
+            {
+              topic: "Membuat & Mengemas Pangan Oriental",
+              q: `Perhatikan diagram alur pembuatan bakpao berikut!
+                <div class="flow-chain">
+                  Penimbangan bahan &rarr; Pengulenan adonan &rarr; <span class="flow-blank">[ Tahap X ]</span> &rarr; Pembagian adonan &amp; pengisian &rarr; <span class="flow-blank">[ Tahap Y ]</span> &rarr; Pengukusan hingga matang
+                </div>
+                <br>Dua tahap yang tepat untuk melengkapi bagian X dan Y pada diagram alur tersebut adalah ....`,
+              options: [
+                "X: Penggorengan awal; Y: Pendinginan di dalam kulkas",
+                "X: Fermentasi pertama (proofing awal); Y: Fermentasi kedua (proofing akhir setelah dibentuk)",
+                "X: Pemanggangan dalam oven; Y: Penyiraman air dingin",
+                "X: Perebusan adonan; Y: Penjemuran di bawah sinar matahari",
+                "X: Pengukusan pertama; Y: Pengulenan ulang hingga kalis"
+              ],
+              k: encodeKey(1),
+              formula: "Tahap Fermentasi (Proofing) Pembuatan Bakpao",
+              steps: "Pembuatan bakpao membutuhkan dua tahap fermentasi ragi: <strong>fermentasi pertama (X)</strong> setelah adonan kalis dan <strong>fermentasi kedua (Y)</strong> setelah adonan diisi dan dibentuk sebelum dikukus."
+            },
+            {
+              topic: "Membuat & Mengemas Pangan Oriental",
+              imgBase: "soal-pkwu-43",
+              visualKey: "kukusanBakpao",
+              q: "Perhatikan gambar dua kukusan dengan hasil bakpao yang berbeda berikut!<br>Penyebab utama bakpao pada Kukusan B tidak mengembang (bantat) sedangkan pada Kukusan A mengembang sempurna adalah ....",
+              options: [
+                "Kukusan A tidak menggunakan tutup panci selama proses pengukusan",
+                "pada Kukusan B, bakpao dimasukkan saat air masih dingin/belum mendidih sehingga uap panas tidak langsung mengembangkan adonan",
+                "pada Kukusan B, jumlah air terlalu sedikit sehingga panci gosong",
+                "Kukusan A menggunakan tepung berprotein tinggi tanpa ragi",
+                "pada Kukusan B, bakpao dikukus selama lebih dari dua jam"
+              ],
+              k: encodeKey(1),
+              formula: "Syarat Suhu Uap Pengukusan Bakpao",
+              steps: "Bakpao harus dimasukkan setelah <strong>air mendidih dan beruap banyak</strong>. Jika dimasukkan saat air masih dingin (Kukusan B), ragi tidak mengembang optimal dan tekstur bakpao menjadi bantat."
+            },
+            {
+              topic: "Bahan & Teknik Pangan Oriental",
+              imgBase: "soal-pkwu-44",
+              q: "Perhatikan hidangan tradisional Korea berbahan sawi putih berbumbu merah (kimchi) dalam wadah tertutup!<br>Teknik pengolahan utama yang digunakan pada pembuatan kimchi adalah ....",
+              options: [
+                "penggorengan rendam (deep frying)",
+                "pemanggangan (baking)",
+                "fermentasi asam laktat menggunakan garam dan bumbu",
+                "pengasapan panas (hot smoking)",
+                "perebusan bertekanan tinggi (presto)"
+              ],
+              k: encodeKey(2),
+              formula: "Teknik Fermentasi pada Kimchi",
+              steps: "<strong>Kimchi</strong> diolah menggunakan teknik <strong>fermentasi</strong> yang menghasilkan bakteri asam laktat sehingga memberikan cita rasa asam segar sekaligus mengawetkan sayuran."
+            },
+            {
+              topic: "Bahan & Teknik Pangan Oriental",
+              imgBase: "soal-pkwu-45",
+              q: "Hidangan mi berkuah kaldu gurih khas Jepang yang disajikan dalam mangkuk bersama irisan daging (<i>chashu</i>), telur rebus setengah matang, rumput laut (<i>nori</i>), dan daun bawang dikenal dengan nama ....",
+              options: [
+                "Pad Thai",
+                "Ramen",
+                "Japchae",
+                "Pho",
+                "Kwetiau"
+              ],
+              k: encodeKey(1),
+              formula: "Ramen — Mi Kuah Khas Jepang",
+              steps: "<strong>Ramen</strong> adalah hidangan mi berkuah kaldu khas Jepang yang disajikan dengan berbagai <i>topping</i> seperti <i>chashu</i>, telur rebus, dan <i>nori</i>."
+            },
+            {
+              topic: "Bahan & Teknik Pangan Oriental",
+              imgBase: "soal-pkwu-46",
+              q: "Jajanan populer Korea Selatan bernama <strong>toppoki (tteokbokki)</strong> memiliki tekstur kenyal dengan saus pedas manis <i>gochujang</i>. Bahan utama pembuat kue beras (<i>tteok</i>) pada hidangan tersebut adalah ....",
+              options: [
+                "tepung terigu dan ragi roti",
+                "tepung beras",
+                "tepung kentang dan mentega",
+                "tepung jagung (maizena) dan santan",
+                "kacang kedelai fermentasi"
+              ],
+              k: encodeKey(1),
+              formula: "Bahan Utama Toppoki (Tteokbokki)",
+              steps: "Kue beras silinder kenyal (<i>tteok</i>) pada <strong>toppoki</strong> dibuat dari bahan utama <strong>tepung beras</strong>."
+            },
+            {
+              topic: "Bahan & Teknik Pangan Oriental",
+              imgBase: "soal-pkwu-47",
+              q: "Jajanan berbentuk bola-bola kecil khas Osaka, Jepang bernama <strong>takoyaki</strong> dimasak pada cetakan setengah bola dan ditaburi saus gurih, mayones, serta <i>katsuobushi</i>. Isian utama tradisional pada hidangan takoyaki adalah ....",
+              options: [
+                "irisan daging sapi panggang",
+                "potongan daging gurita (tako)",
+                "selai kacang merah manis",
+                "keju mozarella leleh",
+                "udang kupas utuh"
+              ],
+              k: encodeKey(1),
+              formula: "Isian Utama Takoyaki",
+              steps: "Sesuai namanya (<i>tako</i> = gurita, <i>yaki</i> = panggang), isian utama tradisional takoyaki adalah <strong>potongan daging gurita</strong>."
+            },
+            {
+              topic: "Bahan & Teknik Pangan Oriental",
+              imgBase: "soal-pkwu-48",
+              q: "Hidangan penutup populer asal Thailand bernama <strong>Mango Sticky Rice</strong> memiliki ciri khas bahan dan cara penyajian yaitu ....",
+              options: [
+                "nasi putih biasa yang digoreng bersama mangga muda dan sambal terasi",
+                "ketan putih yang dikukus dengan santan, disajikan bersama irisan buah mangga manis matang, siraman saus santan kental gurih, dan taburan wijen sangrai",
+                "tepung ketan yang direbus dalam kuah jahe pedas dan disajikan dengan es serut",
+                "mi beras yang ditumis bersama potongan mangga dan kecap ikan",
+                "roti tawar panggang yang diolesi selai mangga dan disajikan dengan teh tarik"
+              ],
+              k: encodeKey(1),
+              formula: "Bahan & Penyajian Mango Sticky Rice",
+              steps: "<strong>Mango sticky rice</strong> terbuat dari beras ketan putih kukus santan yang disajikan dengan irisan mangga matang manis serta siraman saus santan gurih."
+            },
+            {
+              topic: "Bahan & Teknik Pangan Oriental",
+              imgBase: "soal-pkwu-49",
+              imgForceExt: "jpeg",
+              q: "Masakan oriental berupa tumisan aneka sayuran berwarna-warni (wortel, kembang kol, sawi hijau, sawi putih) dengan kuah bening sedikit mengental yang namanya berasal dari bahasa Hokkian berarti 'sepuluh macam sayur' adalah ....",
+              options: [
+                "Kimchi",
+                "Capcay",
+                "Bibimbap",
+                "Tom Yum",
+                "Tempura"
+              ],
+              k: encodeKey(1),
+              formula: "Capcay — Tumisan Aneka Sayuran",
+              steps: "<strong>Capcay</strong> adalah tumisan aneka sayuran berkuah kental yang dalam bahasa Hokkian berarti sepuluh macam sayur."
+            },
+            {
+              topic: "Bahan & Teknik Pangan Oriental",
+              q: "Dimsum (seperti siomay, hakau, dan bakpao mini) dimasak dengan cara meletakkannya di dalam wadah keranjang bambu bersusun (<i>klakat</i>) di atas panci berisi air mendidih agar matang oleh uap panas. Teknik memasak yang digunakan pada proses tersebut adalah ....",
+              options: [
+                "menumis (sauteing)",
+                "mengukus (steaming)",
+                "memanggang (grilling)",
+                "menggoreng (frying)",
+                "membakar (roasting)"
+              ],
+              k: encodeKey(1),
+              formula: "Teknik Mengukus (Steaming)",
+              steps: "Mematangkan makanan menggunakan uap air mendidih di dalam wadah bambu bersusun disebut teknik <strong>mengukus (steaming)</strong>."
+            }
+          ]
+        }
+      ];
+
+      // Fisher-Yates Shuffle dasar
+      function shuffleArray(list) {
+        const arr = list.slice();
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = arr[i];
+          arr[i] = arr[j];
+          arr[j] = temp;
+        }
+        return arr;
+      }
+
+      // Acak urutan soal dan acak susunan pilihan PG (A-E) pada setiap soal
+      function prepareQuizData(groups) {
+        const allItems = [];
+        groups.forEach(function (grp) {
+          grp.items.forEach(function (item) {
+            allItems.push(item);
+          });
+        });
+
+        const shuffledQuestions = shuffleArray(allItems);
+
+        return shuffledQuestions.map(function (item) {
+          const origCorrectIdx = decodeKey(item.k);
+          const pairedOptions = item.options.map(function (optText, idx) {
+            return {
+              text: optText,
+              isCorrect: idx === origCorrectIdx
+            };
+          });
+          const shuffledOptions = shuffleArray(pairedOptions);
+          const newCorrectIdx = shuffledOptions.findIndex(function (opt) {
+            return opt.isCorrect;
+          });
+
+          return {
+            topic: item.topic,
+            imgBase: item.imgBase || null,
+            imgForceExt: item.imgForceExt || null,
+            visualKey: item.visualKey || null,
+            q: item.q,
+            options: shuffledOptions.map(function (opt) { return opt.text; }),
+            k: encodeKey(newCorrectIdx),
+            formula: item.formula,
+            steps: item.steps
+          };
+        });
+      }
+
+      let questions = prepareQuizData(questionGroups);
+      const letters = ["A", "B", "C", "D", "E"];
+      let currentIndex = 0;
+      let userAnswers = new Array(questions.length).fill(null);
+      let revealedQuestions = new Array(questions.length).fill(false);
+      let isSubmitted = false;
+      let studyMode = false;
+
+      const elWelcomePopup = document.getElementById("welcomePopup");
+      const elBtnClosePopup = document.getElementById("btnClosePopup");
+      const elBtnStartQuiz = document.getElementById("btnStartQuiz");
+      const elBtnOpenDonate = document.getElementById("btnOpenDonate");
+
+      const elResultScreen = document.getElementById("resultScreen");
+      const elQuizMainGrid = document.getElementById("quizMainGrid");
+      const elMobileToolbar = document.getElementById("mobileToolbar");
+
+      const elQuestionBadge = document.getElementById("questionBadge");
+      const elQuestionTopic = document.getElementById("questionTopic");
+      const elVisualBox = document.getElementById("visualBox");
+      const elVisualTitle = document.getElementById("visualTitle");
+      const elVisualBody = document.getElementById("visualBody");
+      const elQuestionText = document.getElementById("questionText");
+      const elOptionsList = document.getElementById("optionsList");
+      const elFinishPrompt = document.getElementById("finishPrompt");
+      const elFinishPromptText = document.getElementById("finishPromptText");
+      const elBtnPromptSeeScore = document.getElementById("btnPromptSeeScore");
+
+      const elExplanationBox = document.getElementById("explanationBox");
+      const elFormulaText = document.getElementById("formulaText");
+      const elExplanationSteps = document.getElementById("explanationSteps");
+      const elNavGrid = document.getElementById("navGrid");
+
+      const elProgressFill = document.getElementById("progressFill");
+      const elAnsweredLabel = document.getElementById("answeredLabel");
+      const elPercentLabel = document.getElementById("percentLabel");
+      const elMobileProgressFill = document.getElementById("mobileProgressFill");
+      const elMobileAnsweredLabel = document.getElementById("mobileAnsweredLabel");
+      const elMobilePercentLabel = document.getElementById("mobilePercentLabel");
+
+      const elBtnPrev = document.getElementById("btnPrev");
+      const elBtnNext = document.getElementById("btnNext");
+      const elBtnNextLabel = document.getElementById("btnNextLabel");
+      const elBtnCheckSingle = document.getElementById("btnCheckSingle");
+      const elBtnToggleStudy = document.getElementById("btnToggleStudy");
+      const elStudyBtnLabel = document.getElementById("studyBtnLabel");
+      const elBtnHeaderGrade = document.getElementById("btnHeaderGrade");
+      const elHeaderGradeLabel = document.getElementById("headerGradeLabel");
+
+      const elSidebarDrawer = document.getElementById("sidebarDrawer");
+      const elBtnOpenNavDrawer = document.getElementById("btnOpenNavDrawer");
+      const elBtnCloseNavDrawer = document.getElementById("btnCloseNavDrawer");
+      const elBtnDrawerSeeScore = document.getElementById("btnDrawerSeeScore");
+      const elBtnDrawerReset = document.getElementById("btnDrawerReset");
+      const elBtnReviewAnswers = document.getElementById("btnReviewAnswers");
+      const elBtnResetFromResult = document.getElementById("btnResetFromResult");
+
+      function openWelcomePopup() {
+        elWelcomePopup.classList.add("open");
+      }
+
+      function closeWelcomePopup() {
+        elWelcomePopup.classList.remove("open");
+      }
+
+      elBtnClosePopup.addEventListener("click", closeWelcomePopup);
+      elBtnStartQuiz.addEventListener("click", closeWelcomePopup);
+      elBtnOpenDonate.addEventListener("click", openWelcomePopup);
+      elWelcomePopup.addEventListener("click", function (e) {
+        if (e.target === elWelcomePopup) closeWelcomePopup();
+      });
+
+      elBtnOpenNavDrawer.addEventListener("click", function () {
+        elSidebarDrawer.classList.add("mobile-open");
+      });
+
+      elBtnCloseNavDrawer.addEventListener("click", function () {
+        elSidebarDrawer.classList.remove("mobile-open");
+      });
+
+      elSidebarDrawer.addEventListener("click", function (e) {
+        if (e.target === elSidebarDrawer) {
+          elSidebarDrawer.classList.remove("mobile-open");
+        }
+      });
+
+      function getCheckSvg() {
+        return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+      }
+
+      function getCrossSvg() {
+        return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
+      }
+
+      // Render gambar lokal soal-pkwu-X (png/jpg/jpeg) dengan fallback ke ilustrasi SVG
+      function renderVisualAsset(item) {
+        elVisualBody.innerHTML = "";
+        const hasSvg = Boolean(item.visualKey && visuals[item.visualKey]);
+        const hasImg = Boolean(item.imgBase);
+
+        if (!hasSvg && !hasImg) {
+          elVisualBox.classList.remove("visible");
+          return;
+        }
+
+        elVisualTitle.textContent = hasSvg ? visuals[item.visualKey].title : "Ilustrasi Soal";
+
+        if (hasImg) {
+          const exts = item.imgForceExt ? [item.imgForceExt] : ["png", "jpg", "jpeg"];
+          let tryIdx = 0;
+          const imgEl = document.createElement("img");
+          imgEl.alt = "Ilustrasi Soal PKWU";
+          imgEl.draggable = false;
+
+          imgEl.onerror = function () {
+            tryIdx++;
+            if (tryIdx < exts.length) {
+              imgEl.src = `${item.imgBase}.${exts[tryIdx]}`;
+            } else if (hasSvg) {
+              elVisualBody.innerHTML = visuals[item.visualKey].svg;
+            } else {
+              elVisualBox.classList.remove("visible");
+            }
+          };
+
+          imgEl.src = `${item.imgBase}.${exts[0]}`;
+          elVisualBody.appendChild(imgEl);
+          elVisualBox.classList.add("visible");
+        } else if (hasSvg) {
+          elVisualBody.innerHTML = visuals[item.visualKey].svg;
+          elVisualBox.classList.add("visible");
+        }
+      }
+
+      function showResultScreen() {
+        isSubmitted = true;
+        elSidebarDrawer.classList.remove("mobile-open");
+
+        let correct = 0;
+        let wrong = 0;
+        let empty = 0;
+
+        userAnswers.forEach(function (ans, idx) {
+          const correctIdx = decodeKey(questions[idx].k);
+          if (ans === null) {
+            empty++;
+          } else if (ans === correctIdx) {
+            correct++;
+          } else {
+            wrong++;
+          }
+        });
+
+        const score = Math.round((correct / questions.length) * 100);
+        document.getElementById("scoreValue").textContent = score;
+        document.getElementById("correctCount").textContent = `${correct} Benar`;
+        document.getElementById("wrongCount").textContent = `${wrong} Salah`;
+        document.getElementById("emptyCount").textContent = `${empty} Kosong`;
+
+        let predicate = "Perlu Latihan Lagi";
+        if (score >= 90) predicate = "Sangat Memuaskan";
+        else if (score >= 75) predicate = "Tuntas & Baik";
+        else if (score >= 60) predicate = "Cukup Baik";
+        document.getElementById("gradePredicate").textContent = predicate;
+
+        elQuizMainGrid.style.display = "none";
+        elMobileToolbar.style.display = "none";
+        elResultScreen.classList.add("visible");
+        elHeaderGradeLabel.textContent = "Lihat Nilai";
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function returnToQuizReview(targetIndex) {
+        elResultScreen.classList.remove("visible");
+        elQuizMainGrid.style.display = "";
+        elMobileToolbar.style.display = "";
+        currentIndex = typeof targetIndex === "number" ? targetIndex : 0;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function resetAll() {
+        questions = prepareQuizData(questionGroups);
+        currentIndex = 0;
+        userAnswers = new Array(questions.length).fill(null);
+        revealedQuestions = new Array(questions.length).fill(false);
+        isSubmitted = false;
+        studyMode = false;
+        elBtnToggleStudy.classList.remove("active");
+        elStudyBtnLabel.textContent = "Pembahasan";
+        elSidebarDrawer.classList.remove("mobile-open");
+
+        elResultScreen.classList.remove("visible");
+        elQuizMainGrid.style.display = "";
+        elMobileToolbar.style.display = "";
+
+        updateProgress();
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderNavGrid() {
+        elNavGrid.innerHTML = "";
+        questions.forEach(function (_, idx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "nav-num";
+          btn.textContent = idx + 1;
+          if (idx === currentIndex) btn.classList.add("current");
+
+          if (isSubmitted) {
+            const correctIdx = decodeKey(questions[idx].k);
+            if (userAnswers[idx] === correctIdx) {
+              btn.classList.add("graded-correct");
+            } else if (userAnswers[idx] !== null) {
+              btn.classList.add("graded-wrong");
+            }
+          } else if (userAnswers[idx] !== null) {
+            btn.classList.add("answered");
+          }
+
+          btn.addEventListener("click", function () {
+            currentIndex = idx;
+            elSidebarDrawer.classList.remove("mobile-open");
+            renderQuestion();
+          });
+          elNavGrid.appendChild(btn);
+        });
+      }
+
+      function updateProgress() {
+        const answeredCount = userAnswers.filter(function (a) { return a !== null; }).length;
+        const pct = Math.round((answeredCount / questions.length) * 100);
+
+        elProgressFill.style.width = `${pct}%`;
+        elAnsweredLabel.textContent = `${answeredCount} / ${questions.length} Terjawab`;
+        elPercentLabel.textContent = `${pct}%`;
+
+        elMobileProgressFill.style.width = `${pct}%`;
+        elMobileAnsweredLabel.textContent = `${answeredCount}/${questions.length} Terjawab`;
+        elMobilePercentLabel.textContent = `${pct}%`;
+      }
+
+      function renderQuestion() {
+        const item = questions[currentIndex];
+        const correctIdx = decodeKey(item.k);
+        const selected = userAnswers[currentIndex];
+        const showKey = isSubmitted || studyMode || revealedQuestions[currentIndex];
+        const answeredCount = userAnswers.filter(function (a) { return a !== null; }).length;
+        const allAnswered = answeredCount === questions.length;
+        const isLastQuestion = currentIndex === questions.length - 1;
+
+        elQuestionBadge.textContent = `Soal ${currentIndex + 1} dari ${questions.length}`;
+        elQuestionTopic.textContent = item.topic;
+
+        renderVisualAsset(item);
+
+        elQuestionText.innerHTML = item.q;
+
+        elOptionsList.innerHTML = "";
+        item.options.forEach(function (optText, optIdx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-item";
+
+          let statusIcon = "";
+
+          if (showKey) {
+            btn.classList.add("locked");
+            if (optIdx === correctIdx) {
+              btn.classList.add("correct");
+              statusIcon = getCheckSvg();
+            } else if (selected === optIdx && selected !== correctIdx) {
+              btn.classList.add("wrong");
+              statusIcon = getCrossSvg();
+            }
+          } else if (selected === optIdx) {
+            btn.classList.add("selected");
+          }
+
+          btn.innerHTML = `
+            <span class="option-letter">${letters[optIdx]}</span>
+            <span class="option-label">${optText}</span>
+            <span class="option-status-icon">${statusIcon}</span>
+          `;
+
+          btn.addEventListener("click", function () {
+            if (isSubmitted) return;
+            userAnswers[currentIndex] = optIdx;
+            updateProgress();
+            renderQuestion();
+          });
+
+          elOptionsList.appendChild(btn);
+        });
+
+        if (!isSubmitted && (allAnswered || (isLastQuestion && selected !== null))) {
+          elFinishPromptText.textContent = allAnswered
+            ? `Seluruh ${questions.length} soal telah terjawab. Lanjut untuk melihat nilai akhir?`
+            : `Kamu sudah di soal terakhir (${answeredCount}/${questions.length} terjawab).`;
+          elFinishPrompt.classList.add("visible");
+        } else {
+          elFinishPrompt.classList.remove("visible");
+        }
+
+        if (showKey) {
+          elFormulaText.innerHTML = `Konsep Kunci: ${item.formula}`;
+          elExplanationSteps.innerHTML = `<strong>Kunci (${letters[correctIdx]}):</strong> ${item.steps}`;
+          elExplanationBox.classList.add("visible");
+        } else {
+          elExplanationBox.classList.remove("visible");
+        }
+
+        elBtnPrev.disabled = currentIndex === 0;
+
+        if (isLastQuestion) {
+          elBtnNext.disabled = false;
+          elBtnNext.classList.add("success");
+          elBtnNextLabel.textContent = "Lihat Nilai";
+        } else {
+          elBtnNext.disabled = false;
+          elBtnNext.classList.remove("success");
+          elBtnNextLabel.textContent = "Selanjutnya";
+        }
+
+        renderNavGrid();
+      }
+
+      elBtnPrev.addEventListener("click", function () {
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderQuestion();
+        }
+      });
+
+      elBtnNext.addEventListener("click", function () {
+        if (currentIndex < questions.length - 1) {
+          currentIndex++;
+          renderQuestion();
+        } else {
+          showResultScreen();
+        }
+      });
+
+      elBtnCheckSingle.addEventListener("click", function () {
+        revealedQuestions[currentIndex] = !revealedQuestions[currentIndex];
+        renderQuestion();
+      });
+
+      elBtnToggleStudy.addEventListener("click", function () {
+        studyMode = !studyMode;
+        elBtnToggleStudy.classList.toggle("active", studyMode);
+        elStudyBtnLabel.textContent = studyMode ? "Pembahasan Aktif" : "Pembahasan";
+        if (elResultScreen.classList.contains("visible")) {
+          returnToQuizReview(currentIndex);
+        } else {
+          renderQuestion();
+        }
+      });
+
+      elBtnHeaderGrade.addEventListener("click", showResultScreen);
+      elBtnPromptSeeScore.addEventListener("click", showResultScreen);
+      elBtnDrawerSeeScore.addEventListener("click", showResultScreen);
+
+      elBtnReviewAnswers.addEventListener("click", function () { returnToQuizReview(0); });
+      elBtnResetFromResult.addEventListener("click", resetAll);
+      elBtnDrawerReset.addEventListener("click", resetAll);
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          if (elWelcomePopup.classList.contains("open")) {
+            closeWelcomePopup();
+            return;
+          }
+          if (elSidebarDrawer.classList.contains("mobile-open")) {
+            elSidebarDrawer.classList.remove("mobile-open");
+            return;
+          }
+        }
+        if (elWelcomePopup.classList.contains("open") || elResultScreen.classList.contains("visible")) return;
+
+        if (e.key === "ArrowRight") {
+          if (currentIndex < questions.length - 1) {
+            currentIndex++;
+            renderQuestion();
+          } else {
+            showResultScreen();
+          }
+        } else if (e.key === "ArrowLeft" && currentIndex > 0) {
+          currentIndex--;
+          renderQuestion();
+        } else if (!isSubmitted && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          const keyUpper = e.key.toUpperCase();
+          const optIdx = letters.indexOf(keyUpper);
+          if (optIdx !== -1) {
+            userAnswers[currentIndex] = optIdx;
+            updateProgress();
+            renderQuestion();
+          }
+        }
+      });
+
+      window.addEventListener("DOMContentLoaded", function () {
+        openWelcomePopup();
+      });
+
+      updateProgress();
+      renderQuestion();
+    })();
+  </script>
+</body>
+</html>
